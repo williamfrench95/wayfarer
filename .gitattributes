@@ -1,0 +1,8 @@
+# LF everywhere: the review manifest hashes checkout bytes, so they must not
+# depend on the platform or on a contributor's core.autocrlf.
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.ttf binary
+# Bundled from bridge-ui/src/ by npm run build.
+bridge-ui/wayfarer.js linguist-generated=true

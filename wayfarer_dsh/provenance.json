@@ -1,0 +1,44 @@
+{
+  "schema": "wayfarer.dsh.provenance/v1",
+  "sources": [
+    {
+      "path": "agent_core/dsh/__init__.py",
+      "sha256": "11b3c949ec1bede12585dde4fb1826a9078e369662182550d415862eb4c5d717"
+    },
+    {
+      "path": "agent_core/dsh/__main__.py",
+      "sha256": "9a2d9fa555ed883141c509e97ea86e2123dc8cd70be03a32e34c355f881fe188"
+    },
+    {
+      "path": "agent_core/dsh/worker.py",
+      "sha256": "c7cb6a66d061322d5142de27dcf01710122da342224c9f48c4e770acd8ca1c12"
+    },
+    {
+      "path": "agent_core/dsh/telemetry.py",
+      "sha256": "97882527416c9a7e3c2a584072843d0e44d32d6ad13da31fe8b0cbe9fb0f7c1f"
+    },
+    {
+      "path": "agent_core/dsh/toolfree.patch.yml",
+      "sha256": "e6437626b0ee4817f95f36cf3fec1c716349237e8b0f0719367bddf86a57bf67"
+    }
+  ],
+  "adaptations": [
+    "Standalone relative imports and WAYFARER_DSH_* environment names.",
+    "Explicit protected roots and external runtime/state required.",
+    "Environment-only credentials; direct Node launch; unsupported models refused.",
+    "run_worker aliases the compatible run_task API."
+  ],
+  "model_contract": {
+    "profile": "headless",
+    "supported_model": "deepseek-flash",
+    "provider_id": "deepseek-official",
+    "selection": "existing profile default; other models refused",
+    "evidence": "node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
+    "installed_dsh_version": "0.1.5-rc.1"
+  },
+  "limitations": [
+    "Policy guards are not an OS sandbox.",
+    "No live provider or installed-profile execution was performed.",
+    "Compressed usage requires Python 3.14+ stdlib compression.zstd."
+  ]
+}

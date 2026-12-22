@@ -1,0 +1,623 @@
+/* Wayfarer shell - the material of the personal chat surface.
+
+   Loaded after wayfarer.css, this file is the visual layer the shell script
+   switches: a white / ink / lavender studio composition for light and a
+   neutral charcoal counterpart for dark. It restyles existing ids only, so
+   bridge-ui/wayfarer.js keeps every hook it already speaks. The one new
+   identifier here is the Work map panel, which the shell owns and the map
+   script fills.
+
+   No CDN, no new dependency, no external font: the three variable files in
+   this directory stay the only typefaces. The theme is an explicit attribute,
+   html[data-wf-theme="light"|"dark"], so a stored preference always wins over
+   the OS and an absent attribute still falls back to the system.
+
+   Token scheme, light:
+     canvas    #fbfafd   paper     #ffffff   wash  #f3f0fa   veil #ebe6f6
+     ink       #1b1a24   ink-2     #4b4960   ink-3 #6f6c85
+     lav-line  #e4dfef   lav-line2 #d3cbe8
+     violet    #6b53c9   violet-hi #8a74dd   violet-ink #ffffff  lav-soft #f0ecfb
+   dark keeps the same roles on a neutral, very slightly violet charcoal. */
+
+/* ---------- light: white / ink / lavender studio ---------- */
+html[data-wf-theme="light"]{
+  color-scheme:light;
+  --ground:#fbfafd;
+  --surface:#ffffff;
+  --surface-2:#f3f0fa;
+  --surface-3:#ebe6f6;
+  --sunk:#faf8fe;
+  --line:#e4dfef;
+  --line-strong:#d3cbe8;
+  --text:#1b1a24;
+  --text-2:#4b4960;
+  --text-3:#605d73;
+  --accent:#6b53c9;
+  --accent-ink:#ffffff;
+  --accent-hi:#8a74dd;
+  --lav:#6b53c9;
+  --lav-soft:#f0ecfb;
+  --lav-line:#ded5f3;
+  --ink:#1b1a24;
+  --ok:#2f7d63;
+  --error:#ad3d4c;
+  --code-key:#4b3f87;
+  --code-str:#2c6a52;
+  --code-num:#8a5a1f;
+  --code-com:#8b889c;
+  --elev:0 1px 2px #2a1f4b0d,0 10px 30px #2a1f4b12;
+  --elev-2:0 2px 4px #2a1f4b0f,0 18px 46px #2a1f4b1a;
+  --heat:#ad3d4c;
+  --halo:#6b53c91f;
+  /* Same readable-measure ramp as wayfarer.css: 46rem on a narrow column, up
+     to 70rem (1120px) once the desktop has the room to spend on it. */
+  --read:clamp(46rem,58vw,70rem);
+}
+html[data-wf-theme="light"] ::selection{background:#c9bcf24d}
+html[data-wf-theme="light"] ::-webkit-scrollbar-thumb{background:#cbbfe7;background-clip:content-box;border:3px solid transparent;border-radius:99px}
+html[data-wf-theme="light"] ::-webkit-scrollbar-thumb:hover{background:#b3a4dc;background-clip:content-box;border:3px solid transparent}
+html[data-wf-theme="light"] .wf-scrim{background:#241c3b47}
+html[data-wf-theme="light"] dialog::backdrop{background:#241c3b47}
+html[data-wf-theme="light"] .wf-code pre{color:#2b2a38}
+html[data-wf-theme="light"] .wf-banner{background:#ad3d4c0f;border-color:#ad3d4c33;color:#8c3140}
+html[data-wf-theme="light"] .wf-banner b{color:#6f2532}
+html[data-wf-theme="light"] .wf-card-unsupported{background:#ad3d4c0f;border-color:#ad3d4c33;color:#8c3140}
+html[data-wf-theme="light"] .wf-card[data-state="failed"]{border-color:#ad3d4c4d;background:#ad3d4c0d}
+
+/* ---------- dark: the neutral charcoal counterpart ---------- */
+html[data-wf-theme="dark"]{
+  color-scheme:dark;
+  --ground:#141419;
+  --surface:#1b1b22;
+  --surface-2:#22222b;
+  --surface-3:#2b2b36;
+  --sunk:#131317;
+  --line:#ffffff1a;
+  --line-strong:#ffffff30;
+  --text:#e9e8f0;
+  --text-2:#b0aec0;
+  /* Same floor on the dark counterparts (--surface-2 / --surface-3). */
+  --text-3:#9e9cb0;
+  --accent:#9b87e8;
+  --accent-ink:#17142a;
+  --accent-hi:#b3a2f2;
+  --lav:#9b87e8;
+  --lav-soft:#241f3a;
+  --lav-line:#3b3556;
+  --ink:#e9e8f0;
+  --ok:#5ec496;
+  --error:#e07a85;
+  --code-key:#a9b8ee;
+  --code-str:#8fc7a6;
+  --code-num:#d9b483;
+  --code-com:#7b7a8c;
+  --elev:0 10px 30px #0000006b;
+  --elev-2:0 18px 46px #0000007a;
+  --heat:#e07a85;
+  --halo:#9b87e82b;
+  /* Same readable-measure ramp as wayfarer.css: 46rem on a narrow column, up
+     to 70rem (1120px) once the desktop has the room to spend on it. */
+  --read:clamp(46rem,58vw,70rem);
+}
+html[data-wf-theme="dark"] .wf-code pre{color:#d5d4de}
+
+/* While the shell swaps themes, every transitioning surface would otherwise
+   cross-fade through the old material. One short hold keeps the change flat. */
+html[data-wf-theme-swapping] *{transition:none!important}
+
+/* ---------- shell frame ---------- */
+html[data-wf-theme] body{background:var(--ground);color:var(--text)}
+html[data-wf-theme] .wf-app{isolation:isolate}
+
+/* ---------- header: a light bar, not a control cluster ---------- */
+html[data-wf-theme] .wf-top{
+  min-height:46px;padding:5px 16px;gap:6px 12px;align-content:center;
+  background:color-mix(in srgb,var(--ground) 88%,transparent);
+  border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px);
+}
+html[data-wf-theme] .wf-brand{gap:9px}
+html[data-wf-theme] .wf-mark{
+  width:22px;height:22px;color:var(--accent);
+  stroke-width:1.5;filter:drop-shadow(0 2px 6px var(--halo));
+}
+html[data-wf-theme] .wf-brand-name{
+  font:500 15px/1 var(--display);letter-spacing:.005em;color:var(--text);
+}
+html[data-wf-theme] .wf-crumb{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+
+/* ---------- primary tabs: Chat / Work map ---------- */
+html[data-wf-theme] .wf-nav{
+  display:inline-flex;align-items:center;gap:4px;margin-inline:2px;
+  padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);
+}
+html[data-wf-theme] .wf-nav button{
+  min-height:34px;padding:7px 17px;border:1px solid transparent;border-radius:999px;
+  background:transparent;color:var(--text-2);
+  font:500 13.5px/1 var(--ui);letter-spacing:.005em;white-space:nowrap;
+  transition:background .14s ease,color .14s ease,border-color .14s ease,box-shadow .14s ease;
+}
+html[data-wf-theme] .wf-nav button:hover{background:color-mix(in srgb,var(--surface-3) 62%,transparent);color:var(--text)}
+html[data-wf-theme] .wf-nav button[aria-pressed="true"]{
+  background:var(--surface);border-color:var(--line-strong);color:var(--text);
+  box-shadow:0 1px 2px #0000000f;
+}
+html[data-wf-theme] .wf-nav button[aria-pressed="true"]::before{
+  content:"";display:inline-block;width:6px;height:6px;margin-right:8px;
+  border-radius:50%;background:var(--accent);vertical-align:1px;
+}
+
+/* ---------- theme choice: one native select, quietly labelled ---------- */
+html[data-wf-theme] .wf-theme{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  min-width:0;
+}
+html[data-wf-theme] .wf-theme-label{
+  color:var(--text-3);font:500 10.5px/1 var(--ui);letter-spacing:.09em;text-transform:uppercase;
+}
+html[data-wf-theme] .wf-theme-select{
+  min-height:32px;padding:6px 28px 6px 11px;
+  border:1px solid var(--line);border-radius:999px;
+  background:var(--surface-2);color:var(--text);
+  font:500 12.5px/1 var(--ui);
+  appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+  cursor:pointer;
+  transition:background-color .14s ease,border-color .14s ease;
+}
+html[data-wf-theme] .wf-theme-select:hover{border-color:var(--line-strong)}
+html[data-wf-theme] .wf-theme-select:focus-visible{
+  border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;
+}
+html[data-wf-theme] .wf-theme-select option{background:var(--surface);color:var(--text)}
+
+/* ---------- controls: quieter chrome, one clear action ---------- */
+html[data-wf-theme] .wf-btn{
+  min-height:34px;padding:7px 12px;border-color:var(--line);border-radius:10px;
+  background:var(--surface-2);font-size:12.8px;
+}
+html[data-wf-theme] .wf-btn:hover:not(:disabled){background:var(--surface-3);border-color:var(--line-strong)}
+html[data-wf-theme] .wf-btn.ghost{background:transparent;border-color:transparent;color:var(--text-2)}
+html[data-wf-theme] .wf-btn.ghost:hover:not(:disabled){background:var(--surface-2);color:var(--text)}
+html[data-wf-theme] .wf-btn.primary{
+  background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:500;
+  box-shadow:0 1px 2px #0000001a,0 6px 16px var(--halo);
+}
+html[data-wf-theme] .wf-btn.primary:hover:not(:disabled){background:var(--accent-hi)}
+html[data-wf-theme] .wf-btn[aria-pressed="true"]{background:var(--lav-soft);border-color:var(--lav-line);color:var(--text)}
+html[data-wf-theme] .wf-iconbtn{
+  min-width:34px;min-height:34px;border-color:transparent;border-radius:10px;
+  background:transparent;color:var(--text-2);
+}
+html[data-wf-theme] .wf-iconbtn:hover{background:var(--surface-2);border-color:transparent;color:var(--text)}
+html[data-wf-theme] .wf-iconbtn[aria-pressed="true"]{background:var(--lav-soft);color:var(--text)}
+html[data-wf-theme] .wf-mini{min-width:28px;min-height:28px;border-radius:8px;color:var(--text-3)}
+html[data-wf-theme] .wf-mini:hover{background:var(--lav-soft);color:var(--accent)}
+html[data-wf-theme] .wf-label{letter-spacing:.1em;color:var(--text-3);font-size:10px}
+/* The 10-13px captions are small text, so they take the 8:1 body ink rather
+   than the 4.8:1 tertiary chrome ink. */
+html[data-wf-theme] .wf-label,
+html[data-wf-theme] .wf-field-label,
+html[data-wf-theme] .wf-hint,
+html[data-wf-theme] .wf-note,
+html[data-wf-theme] .wf-empty,
+html[data-wf-theme] .wf-composer-info{
+  color:var(--text-2);
+}
+html[data-wf-theme] .wf-seg{border-radius:999px;background:var(--surface-2);border-color:var(--line);padding:3px}
+html[data-wf-theme] .wf-seg button{min-height:26px;padding:5px 13px;border-radius:999px;font-size:12px;color:var(--text-3)}
+html[data-wf-theme] .wf-seg button:hover{color:var(--text)}
+html[data-wf-theme] .wf-seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px #0000000f}
+html[data-wf-theme] .wf-field-label{letter-spacing:.09em;color:var(--text-3)}
+html[data-wf-theme] .wf-select,
+html[data-wf-theme] .wf-input,
+html[data-wf-theme] .wf-search input,
+html[data-wf-theme] .wf-composer-card textarea{
+  border-color:var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);
+}
+html[data-wf-theme] .wf-select,
+html[data-wf-theme] .wf-input{min-height:32px;padding:6px 10px;border-width:1px;border-style:solid}
+html[data-wf-theme] .wf-input::placeholder,
+html[data-wf-theme] .wf-search input::placeholder,
+html[data-wf-theme] .wf-composer-card textarea::placeholder{color:var(--text-3)}
+html[data-wf-theme] .wf-search{width:clamp(150px,22vw,240px)}
+html[data-wf-theme] .wf-search input{
+  min-height:34px;padding:7px 10px 7px 31px;border-width:1px;border-style:solid;border-radius:999px;
+}
+html[data-wf-theme] .wf-search .wf-icon{left:11px;color:var(--text-3)}
+html[data-wf-theme] .wf-search input:focus-visible,
+html[data-wf-theme] .wf-select:focus-visible,
+html[data-wf-theme] .wf-input:focus-visible{
+  border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;
+}
+
+/* The bar itself is the one row that has to stay thin, so the controls that
+   live in it take the header's 30px floor; the same control inside a panel or
+   the composer keeps the size its own block gives it. These win on source
+   order and on the extra .wf-top step, never on !important. */
+html[data-wf-theme] .wf-top .wf-btn,
+html[data-wf-theme] .wf-top .wf-iconbtn{min-height:30px}
+html[data-wf-theme] .wf-top .wf-nav{padding:3px;gap:3px}
+html[data-wf-theme] .wf-top .wf-nav button{min-height:30px;padding:5px 15px}
+html[data-wf-theme] .wf-top .wf-theme-select{min-height:30px;padding:5px 26px 5px 10px}
+html[data-wf-theme] .wf-top .wf-search{width:clamp(130px,19vw,210px)}
+html[data-wf-theme] .wf-top .wf-search input{min-height:30px;padding:6px 10px 6px 31px}
+html[data-wf-theme] :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-wf-theme] .wf-badge{
+  border:1px solid var(--lav-line);border-radius:999px;background:var(--lav-soft);color:var(--accent);
+  letter-spacing:.06em;
+}
+
+/* ---------- body grid: more air, the same columns ---------- */
+html[data-wf-theme] .wf-body{gap:20px;padding:18px 22px 0}
+html[data-wf-theme] .wf-body .wf-side,
+html[data-wf-theme] .wf-body .wf-main,
+html[data-wf-theme] .wf-body .wf-native,
+html[data-wf-theme] .wf-body[data-context="open"] .wf-context{padding:0}
+
+/* ---------- rail: a soft lavender panel with a real action at its head --- */
+html[data-wf-theme] .wf-side{
+  gap:12px;padding:16px 14px;border:1px solid var(--line);border-radius:18px;
+  background:color-mix(in srgb,var(--lav-soft) 78%,var(--surface));
+  box-shadow:var(--elev);
+}
+html[data-wf-theme] .wf-side-head{padding:1px 2px}
+/* The head is a wrapping flex row: the section word keeps the first line, and
+   the full-width "New conversation" action drops to a row of its own instead
+   of stretching past the rail's right edge. */
+html[data-wf-theme] .wf-side-head,
+html[data-wf-theme] .wf-section-head{
+  flex-wrap:wrap;min-width:0;
+}
+html[data-wf-theme] .wf-side-head .wf-label{color:var(--text-3)}
+html[data-wf-theme] .wf-side-head .wf-mini{
+  border:1px solid var(--line);background:var(--surface);color:var(--text-2);
+}
+html[data-wf-theme] .wf-side-head .wf-mini:hover{background:var(--surface-3);border-color:var(--line-strong);color:var(--text)}
+html[data-wf-theme] #wf-new-chat{
+  flex:1 1 100%;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:42px;padding:9px 12px;
+  border:1px solid transparent;border-radius:12px;
+  background:var(--accent);color:var(--accent-ink);
+  font:500 13.5px/1 var(--ui);
+  box-shadow:0 1px 2px #0000001a,0 8px 20px var(--halo);
+  transition:background .14s ease,box-shadow .14s ease;
+}
+html[data-wf-theme] #wf-new-chat:hover{background:var(--accent-hi)}
+html[data-wf-theme] #wf-new-chat::after{content:"New conversation";font:inherit}
+html[data-wf-theme] #wf-new-chat .wf-icon{width:15px;height:15px}
+html[data-wf-theme] .wf-divider{background:var(--line);margin:4px 0}
+html[data-wf-theme] .wf-side-scroll{gap:14px}
+html[data-wf-theme] .wf-item,
+html[data-wf-theme] .wf-project{
+  min-height:36px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--text-2);
+}
+html[data-wf-theme] .wf-item:hover,
+html[data-wf-theme] .wf-project:hover{background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--text)}
+html[data-wf-theme] .wf-item[aria-current="true"],
+html[data-wf-theme] .wf-item[aria-selected="true"],
+html[data-wf-theme] .wf-project[aria-pressed="true"]{
+  background:var(--surface);border-color:var(--line-strong);color:var(--text);
+  box-shadow:inset 2px 0 0 var(--accent);
+}
+html[data-wf-theme] .wf-view{background:var(--surface-2)}
+html[data-wf-theme] .wf-view button{min-height:30px;font-size:12.5px}
+html[data-wf-theme] .wf-empty,
+html[data-wf-theme] .wf-note{color:var(--text-3)}
+html[data-wf-theme] kbd{
+  border-color:var(--line-strong);border-radius:6px;background:var(--surface);
+  color:var(--text-2);font:11.5px/1.4 var(--mono);
+}
+
+/* ---------- conversation: a centered reading column ---------- */
+html[data-wf-theme] .wf-main{
+  border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  box-shadow:var(--elev);
+}
+html[data-wf-theme] .wf-thread-head{
+  gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--ground) 55%,var(--surface));
+}
+html[data-wf-theme] .wf-thread-head h1{
+  font:500 15.5px/1.3 var(--display);letter-spacing:.004em;
+}
+html[data-wf-theme] .wf-status{font-size:12px;color:var(--text-3)}
+html[data-wf-theme] .wf-status.busy .wf-dot{box-shadow:0 0 0 3px var(--halo)}
+html[data-wf-theme] .wf-thread-actions{gap:4px}
+html[data-wf-theme] .wf-thread-actions .wf-btn{
+  min-height:30px;padding:5px 10px;border-color:transparent;background:transparent;
+  color:var(--text-3);font-size:12.5px;
+}
+html[data-wf-theme] .wf-thread-actions .wf-btn:hover:not(:disabled){
+  background:var(--surface-2);color:var(--text);
+}
+html[data-wf-theme] #wf-clear{color:var(--heat)}
+html[data-wf-theme] #wf-clear:hover:not(:disabled){background:color-mix(in srgb,var(--heat) 12%,transparent);color:var(--heat)}
+html[data-wf-theme] #wf-cancel{color:var(--accent)}
+html[data-wf-theme] #wf-cancel:hover:not(:disabled){background:var(--lav-soft);color:var(--accent)}
+
+html[data-wf-theme] .wf-thread{
+  gap:28px;padding:36px clamp(20px,5vw,52px) 24px;
+  scroll-behavior:smooth;scrollbar-gutter:stable both-edges;
+}
+html[data-wf-theme] .wf-msg,
+html[data-wf-theme] .wf-cards,
+html[data-wf-theme] .wf-thread-empty{max-width:var(--read);margin-inline:auto}
+html[data-wf-theme] .wf-msg-head{
+  gap:10px;margin-bottom:9px;
+  font:500 10.5px/1.4 var(--ui);letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);
+}
+html[data-wf-theme] .wf-msg-body{font-size:15.5px;line-height:1.72;color:var(--text);white-space:pre-wrap}
+html[data-wf-theme] .wf-msg-user .wf-msg-body{
+  display:inline-block;max-width:85%;padding:12px 17px;
+  border:1px solid var(--lav-line);border-radius:16px 16px 5px 16px;
+  background:var(--lav-soft);color:var(--text);
+}
+html[data-wf-theme] .wf-msg-notice .wf-msg-body{color:var(--text-2)}
+html[data-wf-theme] #wf-jump-latest{
+  margin:0 auto 14px;border-color:var(--line-strong);background:var(--surface);
+  color:var(--text-2);box-shadow:var(--elev);
+}
+html[data-wf-theme] #wf-jump-latest:hover:not(:disabled){background:var(--lav-soft);color:var(--accent)}
+html[data-wf-theme] .wf-code{
+  margin:14px 0;border-color:var(--line);border-radius:12px;background:var(--sunk);
+}
+html[data-wf-theme] .wf-code-head{border-bottom-color:var(--line);color:var(--text-3)}
+html[data-wf-theme] .wf-code pre{font-size:12.5px;line-height:1.65}
+html[data-wf-theme] .wf-step{border-color:var(--line);border-radius:10px;background:var(--surface-2)}
+html[data-wf-theme] .wf-step summary{color:var(--text-2)}
+html[data-wf-theme] .wf-card{
+  padding:16px 18px;border-color:var(--lav-line);border-radius:14px;background:var(--lav-soft);
+}
+html[data-wf-theme] .wf-card h2{font:500 15.5px/1.4 var(--display)}
+html[data-wf-theme] .wf-card-kind{color:var(--accent)}
+html[data-wf-theme] .wf-option{
+  padding:11px 13px;border-color:var(--line);border-radius:11px;background:var(--surface);
+}
+html[data-wf-theme] .wf-option:hover{border-color:var(--line-strong);box-shadow:0 2px 10px var(--halo)}
+html[data-wf-theme] .wf-option input,
+html[data-wf-theme] .wf-edits input,
+html[data-wf-theme] .wf-md-task input{accent-color:var(--accent)}
+html[data-wf-theme] .wf-facts{border-top-color:var(--line)}
+html[data-wf-theme] .wf-md-h{font:500 16.5px/1.35 var(--display);color:var(--text)}
+html[data-wf-theme] .wf-md-table th{background:var(--surface-2)}
+html[data-wf-theme] .wf-md-table tbody tr:nth-child(even) td{background:var(--sunk)}
+html[data-wf-theme] .wf-md-quote{border-left-color:var(--accent)}
+
+/* ---------- composer: the one clear action ---------- */
+html[data-wf-theme] .wf-composer{
+  margin-top:0;padding:16px clamp(20px,5vw,52px) 20px;
+  border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--ground) 35%,var(--surface));
+}
+html[data-wf-theme] .wf-composer-card{
+  max-width:var(--read);margin-inline:auto;
+  padding:12px 12px 12px 16px;gap:12px;
+  border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  box-shadow:var(--elev);
+  transition:border-color .14s ease,box-shadow .14s ease;
+}
+html[data-wf-theme] .wf-composer-card:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--halo),var(--elev);
+}
+html[data-wf-theme] .wf-composer-card textarea{
+  min-height:44px;max-height:196px;padding:6px 0;border:0;background:transparent;
+  font:15.5px/1.6 var(--ui);
+}
+html[data-wf-theme] .wf-send{
+  width:38px;height:38px;border-radius:12px;
+  background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 1px 2px #0000001a,0 6px 16px var(--halo);
+}
+html[data-wf-theme] .wf-send:hover:not(:disabled){background:var(--accent-hi)}
+html[data-wf-theme] .wf-send:disabled{background:var(--surface-3);color:var(--text-3);box-shadow:none}
+html[data-wf-theme] .wf-send .wf-icon{width:17px;height:17px}
+html[data-wf-theme] .wf-composer-bar,
+html[data-wf-theme] .wf-edits,
+html[data-wf-theme] .wf-hint{max-width:var(--read);margin-inline:auto}
+html[data-wf-theme] .wf-composer-bar{margin-top:14px;gap:10px 14px}
+html[data-wf-theme] .wf-composer-info{color:var(--text-3)}
+html[data-wf-theme] .wf-edits{margin-top:12px;color:var(--text-2)}
+html[data-wf-theme] .wf-hint{margin-top:10px;color:var(--text-3)}
+
+/* ---------- context drawer ---------- */
+html[data-wf-theme] .wf-context{
+  gap:12px;padding:18px 16px;border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);box-shadow:var(--elev);
+}
+html[data-wf-theme] .wf-panel{border-top-color:var(--line)}
+html[data-wf-theme] .wf-panel dd,
+html[data-wf-theme] .wf-panel dt{color:var(--text-2)}
+html[data-wf-theme] .wf-context-list{color:var(--text-2)}
+
+/* ---------- native reader ---------- */
+html[data-wf-theme] .wf-native{
+  border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--elev);
+}
+html[data-wf-theme] .wf-native-head{padding:18px 26px 4px;border-bottom-color:var(--line)}
+html[data-wf-theme] .wf-native-head h1{font:500 19px/1.3 var(--display)}
+
+/* ---------- footer, dialog ---------- */
+html[data-wf-theme] .wf-foot{padding:12px 22px 18px;color:var(--text-3)}
+html[data-wf-theme] dialog,
+html[data-wf-theme] [role="dialog"]{
+  border-color:var(--line-strong);border-radius:16px;background:var(--surface);box-shadow:var(--elev-2);
+}
+html[data-wf-theme] .wf-shortcuts-head{border-bottom-color:var(--line)}
+html[data-wf-theme] .wf-shortcuts-row{border-bottom-color:var(--line)}
+html[data-wf-theme] .wf-scrim{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+
+/* ==========================================================================
+   Work map panel
+   The shell owns the section and its frame; the map controller fills the
+   body. Hidden by the document's own hidden attribute, so this block never
+   competes with the screen switch.
+   ========================================================================== */
+html[data-wf-theme] #wf-workmap{
+  flex:1 1 0;min-height:0;overflow:auto;
+  padding:18px 22px 24px;
+}
+html[data-wf-theme] #wf-workmap>.wf-workmap-frame,
+html[data-wf-theme] .wf-workmap-frame{
+  display:flex;flex-direction:column;gap:16px;
+  min-height:100%;padding:22px 24px;
+  border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--elev);
+}
+html[data-wf-theme] .wf-workmap-head h1,
+html[data-wf-theme] .wf-workmap-head h2{
+  margin:0;font:500 17px/1.3 var(--display);letter-spacing:.004em;color:var(--text);
+}
+html[data-wf-theme] .wf-workmap-head p{margin:7px 0 0;color:var(--text-2);font-size:13.5px;line-height:1.6}
+html[data-wf-theme] .wf-workmap-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;
+}
+html[data-wf-theme] .wf-workmap-card{
+  display:flex;flex-direction:column;gap:10px;padding:16px 18px;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface-2);
+}
+html[data-wf-theme] .wf-workmap-card h3{
+  margin:0;font:500 14.5px/1.35 var(--display);color:var(--text);
+}
+html[data-wf-theme] .wf-workmap-card p{margin:0;color:var(--text-2);font-size:13px;line-height:1.6}
+html[data-wf-theme] .wf-workmap-card .wf-label{color:var(--text-3)}
+html[data-wf-theme] .wf-workmap-empty{
+  display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:center;
+  flex:1 1 auto;min-height:180px;color:var(--text-3);font-size:13.5px;
+}
+html[data-wf-theme] .wf-workmap-meta{
+  display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--text-3);font:11.5px/1.6 var(--mono);
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:1180px){
+  html[data-wf-theme] .wf-body{padding:16px 16px 0}
+  html[data-wf-theme] #wf-workmap{padding:16px 16px 20px}
+}
+@media(max-width:900px){
+  html[data-wf-theme] .wf-body,
+  html[data-wf-theme] .wf-body[data-context="open"]{padding:12px 14px 0}
+  html[data-wf-theme] .wf-side{
+    padding:16px 14px calc(16px + env(safe-area-inset-bottom));
+    border-right:1px solid var(--line);border-radius:0 18px 18px 0;
+    box-shadow:0 24px 60px #0000004d;
+  }
+  html[data-wf-theme] .wf-thread{padding:28px 20px 18px}
+  html[data-wf-theme] .wf-composer{padding:14px 18px 18px}
+  html[data-wf-theme] #wf-workmap{padding:12px 14px 18px}
+  html[data-wf-theme] .wf-workmap-frame{padding:18px 16px}
+}
+@media(max-width:760px){
+  html[data-wf-theme] .wf-top{padding:6px 10px}
+  html[data-wf-theme] .wf-nav{order:3;width:100%;justify-content:stretch}
+  html[data-wf-theme] .wf-nav button{flex:1 1 0}
+  html[data-wf-theme] .wf-top-actions{margin-left:auto}
+  html[data-wf-theme] .wf-search{flex:1 1 auto;width:auto}
+}
+@media(max-width:620px){
+  /* The label is the visible word; the select keeps its own accessible name. */
+  html[data-wf-theme] .wf-theme-label{display:none}
+  html[data-wf-theme] .wf-theme-select{padding-inline:10px 26px}
+  html[data-wf-theme] .wf-thread{padding:22px 15px 14px;gap:22px}
+  html[data-wf-theme] .wf-thread-head{padding:11px 14px}
+  html[data-wf-theme] .wf-thread-actions{gap:2px}
+  html[data-wf-theme] .wf-composer{padding:12px 14px max(12px,env(safe-area-inset-bottom))}
+  html[data-wf-theme] .wf-msg-user .wf-msg-body{max-width:100%}
+}
+@media(pointer:coarse){
+  html[data-wf-theme] .wf-nav button,
+  html[data-wf-theme] .wf-btn,
+  html[data-wf-theme] .wf-iconbtn,
+  html[data-wf-theme] .wf-mini,
+  html[data-wf-theme] .wf-seg button,
+  html[data-wf-theme] .wf-item,
+  html[data-wf-theme] .wf-project,
+  html[data-wf-theme] .wf-select,
+  html[data-wf-theme] .wf-input,
+  html[data-wf-theme] .wf-composer-card textarea,
+  html[data-wf-theme] #wf-new-chat,
+  html[data-wf-theme] #wf-jump-latest,
+  html[data-wf-theme] .wf-theme-select{min-height:44px}
+  html[data-wf-theme] .wf-iconbtn,
+  html[data-wf-theme] .wf-mini,
+  html[data-wf-theme] .wf-send{min-width:44px}
+  html[data-wf-theme] .wf-send{height:44px}
+}
+@media(min-width:901px){
+  /* The rail stays the first grid column here; the shell's own rail
+     preference, not this rule, is what folds it away (see wayfarer.css). The
+     toggle is therefore visible at every width. */
+  html[data-wf-theme] .wf-side{padding:18px 16px}
+  html[data-wf-theme] .wf-main,
+  html[data-wf-theme] .wf-native,
+  html[data-wf-theme] .wf-context{box-shadow:var(--elev)}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-wf-theme] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+/* No explicit attribute yet (the pre-paint guard has not run): fall back to the
+   OS, exactly like wayfarer.css, so the surface is never unstyled. */
+@media(prefers-color-scheme:light){
+  html:not([data-wf-theme]) .wf-code pre{color:#2b2a38}
+}
+
+/* ==========================================================================
+   Wide desktop: the transcript owns the column
+   Everything above was authored width-agnostic, which meant a 1920x1080
+   window paid the same 36px thread inset, 28px turn gap and three-row
+   composer as a tablet, leaving the transcript a minority of the viewport.
+   This block is the desktop-only correction. It stays behind the 901px
+   boundary, so the phone and tablet rules above are untouched, and it keeps
+   the shell's own html[data-wf-theme] step instead of !important, so a later
+   surface can still win on source order. Type sizes are unchanged; only the
+   chrome, the insets and the block rhythm move.
+   ========================================================================== */
+@media(min-width:901px){
+  /* One thin bar and one thin frame; the hairline separators stay. */
+  html[data-wf-theme] .wf-top{min-height:42px;padding:4px 14px}
+  html[data-wf-theme] .wf-body{gap:14px;padding:12px 16px 0}
+  html[data-wf-theme] .wf-thread-head{padding:9px 18px}
+  /* The transcript: a 20px turn rhythm and a 44px side inset, not 28px/52px. */
+  html[data-wf-theme] .wf-thread{gap:20px;padding:20px clamp(16px,3vw,44px) 14px}
+  /* Shell-owned rhythm the base component cannot reach: the head margin and
+     the code-block margin are both set here, so both tighten here. */
+  html[data-wf-theme] .wf-msg-head{margin-bottom:5px}
+  html[data-wf-theme] .wf-code{margin:10px 0}
+  html[data-wf-theme] #wf-jump-latest{margin-bottom:8px}
+  /* The composer: the same controls on one line, the field keeps its 44px floor
+     (the autosize script grows it to 180px, then the textarea scrolls). */
+  html[data-wf-theme] .wf-composer{padding:6px clamp(16px,3vw,44px) 8px}
+  html[data-wf-theme] .wf-composer-card{padding:5px 8px 5px 12px;gap:10px}
+  html[data-wf-theme] .wf-composer-card textarea{min-height:44px;padding:3px 0}
+  html[data-wf-theme] .wf-composer-bar{margin-top:5px;gap:6px 10px}
+  html[data-wf-theme] .wf-edits{margin-top:6px}
+  /* The idle route/draft restatement repeats the pill, the status line and the
+     Plan/Build toggle, and the read-only hint repeats the toggle a second
+     time. Both keep their place in the accessibility tree — the hint is the
+     route fields' aria-describedby — and stop spending vertical space. Errors
+     are untouched: they render in #wf-status and the alert banner. */
+  html[data-wf-theme] .wf-composer-info,
+  html[data-wf-theme] .wf-hint{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+  html[data-wf-theme] .wf-foot{padding:4px 16px 7px}
+}
+@media(pointer:coarse){
+  html[data-wf-theme] #wf-side-toggle,
+  html[data-wf-theme] #wf-help{min-width:44px;min-height:44px}
+}
+
+/* Use the actual conversation pane, including when the context drawer is open. */
+html[data-wf-theme]{--read:100%}
+@media(min-width:901px){
+  html[data-wf-theme] .wf-thread{padding-inline:clamp(20px,2vw,32px)}
+  html[data-wf-theme] .wf-composer{padding-inline:clamp(20px,2vw,32px)}
+}

@@ -1,0 +1,47 @@
+# Known tool/subagent disabling rows copied from the source worker overlay.
+# Applied through dsh --patch to the headless profile. These are composition
+# policy controls, not filesystem confinement. New CLI versions may add rows
+# and require a fresh overlay review before a provider run.
+#
+# python -m wayfarer_dsh --check performs a no-provider composition diagnostic
+# with explicit worktree/protected/runtime roots. Its disabled-row count does
+# not by itself establish that every installed tool is disabled.
+# workflow-worker-thread is disabled because it consumes the subagent service.
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: tool-ralph
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: workflow-worker-thread
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-list-agents
+  disabled: true
+- id: subagent
+  disabled: true
+- id: subagent-spawn-in-process
+  disabled: true
+- id: subagent-fork-in-process
+  disabled: true

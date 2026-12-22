@@ -1,0 +1,358 @@
+/* Wayfarer · Work map — the spatial layer for bridge-ui/wayfarer-map.js.
+
+   The shell owns #wf-workmap, its hidden attribute and both themes; this file
+   styles only the .wf-map-* tree the map controller builds from the shell's own
+   tokens (--surface, --text, --line, --accent, --lav-soft, --elev), so light
+   and dark stay one composition. No CDN, no dependency, no new font. The
+   canvas is a transformed stage inside a clipped viewport: pan and zoom move
+   the DOM the layout already wrote, so a stale paint can never widen the page.
+   Below 860px the canvas gives way to the stacked list beside it, and unknown
+   git state keeps its dashed, muted treatment: it is never dressed as clean. */
+
+html[data-wf-theme] .wf-map{
+  display:flex;flex-direction:column;gap:14px;
+  min-height:100%;min-width:0;max-width:100%;
+}
+
+/* ---------- toolbar: one search, one filter, quiet map controls ---------- */
+html[data-wf-theme] .wf-map-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+html[data-wf-theme] .wf-map-search{position:relative;flex:1 1 190px;min-width:0;max-width:330px}
+html[data-wf-theme] .wf-map-sr{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
+html[data-wf-theme] .wf-map-input{
+  width:100%;min-height:36px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface-2);color:var(--text);font:500 13px/1.2 var(--ui);
+  appearance:none;-webkit-appearance:none;
+  transition:border-color .14s ease,background-color .14s ease;
+}
+html[data-wf-theme] .wf-map-input::placeholder{color:var(--text-3)}
+html[data-wf-theme] .wf-map-input:hover{border-color:var(--line-strong)}
+html[data-wf-theme] .wf-map-input:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+html[data-wf-theme] .wf-map-seg{
+  display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);
+}
+html[data-wf-theme] .wf-map-filter{
+  min-height:28px;padding:5px 14px;border:0;border-radius:999px;background:transparent;color:var(--text-3);
+  font:500 12px/1 var(--ui);white-space:nowrap;transition:background-color .14s ease,color .14s ease;
+}
+html[data-wf-theme] .wf-map-filter:hover{color:var(--text)}
+html[data-wf-theme] .wf-map-filter[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px #0000000f}
+html[data-wf-theme] .wf-map-spacer{flex:1 1 auto;min-width:0}
+html[data-wf-theme] .wf-map-count{
+  flex:0 1 auto;min-width:0;color:var(--text-3);font:11.5px/1.5 var(--mono);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+/* The one explanation the map carries is a disclosure beside the zoom
+   controls, opened over the canvas. It is the same 34px control as its
+   neighbours, so the map screen keeps its last row for the canvas instead of
+   parking a sentence along the bottom edge. */
+html[data-wf-theme] .wf-map-info{position:relative;flex:0 0 auto;min-width:0}
+html[data-wf-theme] .wf-map-info>summary{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text-2);
+  font:500 12.5px/1 var(--ui);white-space:nowrap;cursor:pointer;list-style:none;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+html[data-wf-theme] .wf-map-info>summary::-webkit-details-marker{display:none}
+html[data-wf-theme] .wf-map-info>summary::marker{content:''}
+html[data-wf-theme] .wf-map-info>summary:hover{background:var(--surface-3);border-color:var(--line-strong);color:var(--text)}
+html[data-wf-theme] .wf-map-info>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-wf-theme] .wf-map-info[open]>summary{background:var(--surface-3);border-color:var(--line-strong);color:var(--text)}
+html[data-wf-theme] .wf-map-info-body{
+  position:absolute;right:0;top:calc(100% + 8px);z-index:24;width:min(420px,78vw);
+  max-height:min(62vh,440px);overflow:auto;
+  padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;
+  background:var(--surface);box-shadow:var(--elev-2);
+}
+html[data-wf-theme] .wf-map-btn{
+  min-width:38px;min-height:34px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface-2);color:var(--text-2);font:500 12.5px/1 var(--ui);
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+html[data-wf-theme] .wf-map-btn:hover{background:var(--surface-3);border-color:var(--line-strong);color:var(--text)}
+html[data-wf-theme] .wf-map-btn:active{background:var(--lav-soft)}
+html[data-wf-theme] .wf-map-btn:disabled{opacity:.42;cursor:default}
+html[data-wf-theme] .wf-map-btn:disabled:hover{background:var(--surface-2);border-color:var(--line);color:var(--text-2)}
+/* Focus is a filter the reader switches on with a selection; it is pressed,
+   named, and reversible, so a filtered canvas is never mistaken for the scan. */
+html[data-wf-theme] .wf-map-focus[aria-pressed="true"]{background:color-mix(in srgb,var(--lav-soft) 62%,var(--surface));border-color:var(--line-strong);color:var(--text)}
+
+html[data-wf-theme] .wf-map>.wf-map-state{margin:0;color:var(--text-3);font:12px/1.6 var(--ui)}
+html[data-wf-theme] .wf-map>.wf-map-state.is-error{color:var(--error)}
+
+/* ---------- modes: Worktrees / Dependencies / Context, one engine ---------- */
+html[data-wf-theme] .wf-map-modes{
+  display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;
+  background:color-mix(in srgb,var(--surface-2) 84%,var(--surface));
+}
+html[data-wf-theme] .wf-map-mode{
+  min-height:28px;padding:5px 13px;border:0;border-radius:999px;background:transparent;color:var(--text-3);
+  font:600 12px/1 var(--ui);white-space:nowrap;transition:background-color .14s ease,color .14s ease;
+}
+html[data-wf-theme] .wf-map-mode:hover{color:var(--text)}
+html[data-wf-theme] .wf-map-mode[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px #0000000f}
+html[data-wf-theme] .wf-map-mode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- body: the canvas and the selected-worktree rail ---------- */
+html[data-wf-theme] .wf-map-body{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(232px,280px);gap:16px;
+  flex:1 1 auto;min-height:0;min-width:0;max-width:100%;
+}
+html[data-wf-theme] .wf-map-view{
+  position:relative;overflow:hidden;min-width:0;
+  min-height:clamp(380px,66vh,820px);
+  border:1px solid var(--line);border-radius:18px;
+  background:
+    radial-gradient(120% 92% at 10% -6%,color-mix(in srgb,var(--lav-soft) 70%,transparent),transparent 62%),
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--text) 9%,transparent) 1px,transparent 1.4px) 0 0/22px 22px,
+    var(--surface);
+  box-shadow:var(--elev);cursor:grab;touch-action:none;
+}
+html[data-wf-theme] .wf-map-view.is-panning{cursor:grabbing}
+html[data-wf-theme] .wf-map-stage{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .18s ease}
+html[data-wf-theme] .wf-map-view.is-panning .wf-map-stage{transition:none}
+html[data-wf-theme] .wf-map-links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+html[data-wf-theme] .wf-map-link{
+  fill:none;stroke:color-mix(in srgb,var(--accent) 40%,var(--line-strong));
+  stroke-width:1.5;stroke-linecap:round;opacity:.75;
+}
+/* Every line here is a link the scan reported. They are drawn quietly so a
+   graph of many reported links reads as cards first; the ones that touch the
+   selected node come back up to full strength, and none is ever removed. */
+html[data-wf-theme] .wf-map-edge{stroke-dasharray:5 4;opacity:.34}
+html[data-wf-theme] .wf-map-link.is-hot{stroke:var(--accent);stroke-width:2;opacity:.9}
+html[data-wf-theme] .wf-map-lanes{position:absolute;left:0;top:0;right:0;bottom:0}
+html[data-wf-theme] .wf-map-lane{
+  position:absolute;border:1px dashed color-mix(in srgb,var(--line-strong) 72%,transparent);border-radius:16px;
+  background:color-mix(in srgb,var(--surface-2) 52%,transparent);
+}
+html[data-wf-theme] .wf-map-lane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:9px 12px 0}
+html[data-wf-theme] .wf-map-lane-name{
+  color:var(--text-2);font:600 10.5px/1.4 var(--ui);letter-spacing:.06em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+html[data-wf-theme] .wf-map-lane-count{flex:none;color:var(--text-3);font:11px/1.4 var(--mono)}
+html[data-wf-theme] .wf-map-hub{
+  position:absolute;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px 20px;
+  border:1px solid var(--line-strong);border-radius:18px;
+  background:linear-gradient(158deg,color-mix(in srgb,var(--lav-soft) 92%,var(--surface)),var(--surface));
+  box-shadow:var(--elev-2);
+}
+html[data-wf-theme] .wf-map-hub-kicker{color:var(--accent);font:600 9.5px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase}
+html[data-wf-theme] .wf-map-hub-root{color:var(--text);font:500 15px/1.3 var(--display);overflow-wrap:anywhere}
+html[data-wf-theme] .wf-map-hub-note{color:var(--text-3);font:11.5px/1.5 var(--mono)}
+html[data-wf-theme] .wf-map-hub-legend{margin-top:2px;color:var(--text-3);font:11px/1.4 var(--ui)}
+
+/* ---------- cards: softly elevated, one hairline of state on the left ------ */
+html[data-wf-theme] .wf-map-card{
+  display:flex;flex-direction:column;gap:3px;min-width:0;padding:13px 15px;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:14px;
+  color:var(--text);font:400 13px/1.45 var(--ui);
+  box-shadow:0 1px 2px #0000000f,0 10px 24px #0000000a;
+  transition:border-color .14s ease,box-shadow .14s ease,transform .14s ease,background-color .14s ease;
+}
+html[data-wf-theme] .wf-map-card-abs{position:absolute;overflow:hidden}
+html[data-wf-theme] .wf-map-card:hover{border-color:var(--line-strong);box-shadow:0 2px 4px #00000012,0 16px 32px #00000014;transform:translateY(-1px)}
+html[data-wf-theme] .wf-map-card.is-selected{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 26%,transparent),0 16px 34px var(--halo);
+}
+html[data-wf-theme] .wf-map-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-wf-theme] .wf-map-card-top{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-wf-theme] .wf-map-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--text-3);box-shadow:0 0 0 3px color-mix(in srgb,var(--text-3) 16%,transparent)}
+html[data-wf-theme] .wf-map-branch{
+  flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--text);font:500 13.5px/1.35 var(--display);
+}
+html[data-wf-theme] .wf-map-card .wf-map-state{
+  flex:none;padding:2px 8px;border:1px solid var(--line);border-radius:999px;color:var(--text-3);
+  font:600 9.5px/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+html[data-wf-theme] .wf-map-folder{
+  color:var(--text-2);font:12px/1.4 var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+html[data-wf-theme] .wf-map-meta{
+  color:var(--text-3);font:12px/1.45 var(--ui);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+html[data-wf-theme] .wf-map-head{
+  margin-top:auto;color:var(--text-3);font:11px/1.4 var(--mono);opacity:.9;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+html[data-wf-theme] .wf-map-card.is-clean{border-left-color:color-mix(in srgb,var(--ok) 62%,var(--line-strong))}
+html[data-wf-theme] .wf-map-card.is-clean .wf-map-dot{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent)}
+html[data-wf-theme] .wf-map-card.is-dirty{border-left-color:color-mix(in srgb,var(--heat) 64%,var(--line-strong));background:color-mix(in srgb,var(--heat) 6%,var(--surface))}
+html[data-wf-theme] .wf-map-card.is-dirty .wf-map-dot{background:var(--heat);box-shadow:0 0 0 3px color-mix(in srgb,var(--heat) 18%,transparent)}
+html[data-wf-theme] .wf-map-card.is-dirty .wf-map-state{color:var(--heat);border-color:color-mix(in srgb,var(--heat) 34%,transparent)}
+html[data-wf-theme] .wf-map-card.is-unknown{border-left-style:dashed;border-left-color:var(--line-strong);background:color-mix(in srgb,var(--surface-2) 62%,var(--surface))}
+html[data-wf-theme] .wf-map-card.is-unknown .wf-map-dot{border:1px dashed var(--line-strong);background:transparent;box-shadow:none}
+html[data-wf-theme] .wf-map-blank{
+  position:absolute;max-width:420px;margin:0;padding:14px 16px;
+  border:1px dashed var(--line-strong);border-radius:14px;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--text-2);font:13px/1.6 var(--ui);
+}
+
+/* ---------- graph nodes: dependencies and context, one card per reported node */
+html[data-wf-theme] .wf-map-node{
+  display:flex;flex-direction:column;gap:3px;min-width:0;padding:13px 15px;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:14px;
+  color:var(--text);font:400 13px/1.45 var(--ui);
+  box-shadow:0 1px 2px #0000000f,0 10px 24px #0000000a;
+  transition:border-color .14s ease,box-shadow .14s ease,transform .14s ease,background-color .14s ease;
+}
+html[data-wf-theme] .wf-map-node-abs{position:absolute;overflow:hidden}
+html[data-wf-theme] .wf-map-node:hover{border-color:var(--line-strong);box-shadow:0 2px 4px #00000012,0 16px 32px #00000014;transform:translateY(-1px)}
+html[data-wf-theme] .wf-map-node.is-selected{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 26%,transparent),0 16px 34px var(--halo);
+}
+html[data-wf-theme] .wf-map-node:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-wf-theme] .wf-map-node-top{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-wf-theme] .wf-map-node-kind{
+  flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--text-3);font:600 10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+html[data-wf-theme] .wf-map-node-state{
+  flex:none;padding:2px 8px;border:1px solid var(--line);border-radius:999px;color:var(--text-3);
+  font:600 9.5px/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+html[data-wf-theme] .wf-map-node-label{
+  color:var(--text);font:500 13.5px/1.35 var(--display);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+html[data-wf-theme] .wf-map-node-id{
+  margin-top:auto;color:var(--text-3);font:11px/1.4 var(--mono);opacity:.9;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+/* A cluster is the reported kind of a graph whose scan reported no link: a
+   labelled group of cards, no line between groups, no state on the box. */
+html[data-wf-theme] .wf-map-cluster{background:color-mix(in srgb,var(--surface-2) 38%,transparent)}
+html[data-wf-theme] .wf-map-cluster .wf-map-lane-name{color:var(--text-3)}
+html[data-wf-theme] .wf-map-node.is-dependency{border-left-color:color-mix(in srgb,var(--accent) 58%,var(--line-strong))}
+html[data-wf-theme] .wf-map-node.is-dependency .wf-map-dot{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+html[data-wf-theme] .wf-map-node.is-session{border-left-color:color-mix(in srgb,var(--lav) 58%,var(--line-strong))}
+html[data-wf-theme] .wf-map-node.is-session .wf-map-dot{background:var(--lav);box-shadow:0 0 0 3px color-mix(in srgb,var(--lav-soft) 80%,transparent)}
+html[data-wf-theme] .wf-map-node.is-page .wf-map-dot,
+html[data-wf-theme] .wf-map-node.is-route .wf-map-dot{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 16%,transparent)}
+/* The reported links of the selected node, as a list, sit in the rail: a
+   plain list inside a field, not a paragraph of its own. */
+html[data-wf-theme] .wf-map-reflist{margin:2px 0 0;padding-left:16px;color:var(--text-2);font:12px/1.6 var(--ui)}
+html[data-wf-theme] .wf-map-reflist li{margin:0 0 2px;overflow-wrap:anywhere}
+html[data-wf-theme] .wf-map-empty{
+  position:absolute;display:flex;flex-direction:column;gap:6px;max-width:440px;padding:16px 18px;
+  border:1px dashed var(--line-strong);border-radius:14px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+}
+html[data-wf-theme] .wf-map-empty.is-stacked{position:static;max-width:none}
+html[data-wf-theme] .wf-map-empty-title{margin:0;color:var(--text);font:500 14.5px/1.35 var(--display)}
+html[data-wf-theme] .wf-map-empty-note{margin:0;color:var(--text-2);font:12.5px/1.6 var(--ui)}
+html[data-wf-theme] .wf-map-zoom{
+  position:absolute;right:12px;bottom:12px;padding:4px 10px;pointer-events:none;
+  border:1px solid var(--line);border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--text-3);font:11px/1.5 var(--mono);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+/* The map says out loud when the frame holds the selection or the opening
+   rather than the whole extent, so a partial view is never read as the scan. */
+html[data-wf-theme] .wf-map-fitnote{
+  position:absolute;left:12px;top:12px;max-width:min(60%,360px);padding:4px 10px;pointer-events:none;
+  border:1px solid var(--line);border-radius:999px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--text-3);font:11px/1.5 var(--mono);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+
+/* ---------- rail: the selected worktree, every value selectable ---------- */
+html[data-wf-theme] .wf-map-rail{
+  display:flex;flex-direction:column;min-width:0;padding:16px 16px 18px;
+  border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--elev);
+}
+html[data-wf-theme] .wf-map-detail{display:flex;flex-direction:column;gap:9px;min-width:0}
+html[data-wf-theme] .wf-map-detail-title{margin:0;color:var(--text);font:500 15.5px/1.35 var(--display);overflow-wrap:anywhere}
+html[data-wf-theme] .wf-map-detail-badges{display:flex;flex-wrap:wrap;gap:6px}
+html[data-wf-theme] .wf-map-chip{
+  padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--text-3);
+  font:600 9.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+}
+html[data-wf-theme] .wf-map-chip.is-clean{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 38%,transparent)}
+html[data-wf-theme] .wf-map-chip.is-dirty{color:var(--heat);border-color:color-mix(in srgb,var(--heat) 38%,transparent)}
+html[data-wf-theme] .wf-map-field{display:flex;flex-direction:column;gap:2px;min-width:0}
+html[data-wf-theme] .wf-map-key{color:var(--text-3);font:600 9.5px/1.5 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+html[data-wf-theme] .wf-map-val{color:var(--text);font:12.5px/1.5 var(--ui);overflow-wrap:anywhere}
+html[data-wf-theme] .wf-map-mono{font-family:var(--mono);font-size:11.5px}
+html[data-wf-theme] .wf-map-copy{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;
+  padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);
+  color:var(--text);text-align:left;transition:border-color .14s ease,background-color .14s ease;
+}
+html[data-wf-theme] .wf-map-copy:hover{border-color:var(--line-strong);background:var(--surface-3)}
+html[data-wf-theme] .wf-map-copy.is-flash{border-color:var(--accent);background:color-mix(in srgb,var(--lav-soft) 58%,var(--surface))}
+html[data-wf-theme] .wf-map-copy .wf-map-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-wf-theme] .wf-map-flash{flex:none;color:var(--accent);font:600 9.5px/1.5 var(--ui);letter-spacing:.06em;text-transform:uppercase}
+html[data-wf-theme] .wf-map-detail-empty,html[data-wf-theme] .wf-map-detail-note{margin:0;color:var(--text-3);font:12.5px/1.6 var(--ui)}
+html[data-wf-theme] .wf-map-detail-note.is-error{color:var(--error)}
+
+/* ---------- stacked list (narrow screens), warnings and the one legend ----- */
+html[data-wf-theme] .wf-map-stack{display:none;gap:10px;min-width:0}
+html[data-wf-theme] .wf-map-warnings{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+html[data-wf-theme] .wf-map-warnings summary{cursor:pointer;color:var(--text-2);font:500 12.5px/1.5 var(--ui)}
+html[data-wf-theme] .wf-map-warnlist{margin:8px 0 0;padding-left:18px;color:var(--text-3);font:12px/1.6 var(--ui)}
+html[data-wf-theme] .wf-map-legend{display:flex;align-items:flex-start;gap:10px;max-width:760px;padding:2px 2px 0}
+html[data-wf-theme] .wf-map-legend-swatch{
+  flex:none;width:22px;height:0;margin-top:9px;border-radius:2px;border-top:2px solid color-mix(in srgb,var(--accent) 45%,transparent);
+}
+html[data-wf-theme] .wf-map-legend p{margin:0;color:var(--text-3);font:12px/1.6 var(--ui)}
+
+/* ---------- responsive: the rail drops first, then the canvas itself ------ */
+/* ---------- the map screen owns the remaining viewport ------------------- */
+/* The map is a screen, not a page inside a scroller. Its own bottom edge used
+   to land a scroll below the fold: a 66vh canvas floor, a legend sentence and
+   the shell's global footnote together spent the last ~100px of a desktop
+   window. On the map screen the footnote stays on the chat screen, the map
+   section is the one flex column that owns the leftover height, and the canvas
+   takes whatever the toolbar and the rail leave over, so the last pixel of the
+   map is the last pixel of the screen. The scan warning is a toolbar-row
+   disclosure, ordered above the canvas, so its own height can never become a
+   strip between the canvas and the bottom edge. Below 1081px the rail drops
+   and the page scrolls again, so the floors above still apply there. */
+html[data-wf-theme] .wf-app[data-screen="map"] .wf-foot{display:none}
+@media(min-width:1081px){
+  html[data-wf-theme] .wf-app[data-screen="map"] #wf-workmap{
+    display:flex;flex-direction:column;overflow:hidden;
+    padding:14px 22px 6px;
+  }
+  html[data-wf-theme] .wf-app[data-screen="map"] .wf-map{flex:1 1 0;height:auto;min-height:0}
+  html[data-wf-theme] .wf-app[data-screen="map"] .wf-map-body{flex:1 1 0;min-height:0;order:2}
+  html[data-wf-theme] .wf-app[data-screen="map"] .wf-map-view{min-height:0}
+  html[data-wf-theme] .wf-app[data-screen="map"] .wf-map-rail{min-height:0;overflow:auto}
+  html[data-wf-theme] .wf-app[data-screen="map"] .wf-map-warnings{order:1}
+  html[data-wf-theme] .wf-app[data-screen="map"] .wf-map-stack{order:3}
+}
+@media(max-width:1080px){
+  html[data-wf-theme] .wf-map-body{grid-template-columns:minmax(0,1fr)}
+  html[data-wf-theme] .wf-map-view{min-height:clamp(340px,52vh,620px)}
+}
+/* Short windows keep the canvas on the screen instead of forcing a scroll
+   before the first card. */
+@media(max-height:760px){
+  html[data-wf-theme] .wf-map-view{min-height:clamp(300px,56vh,520px)}
+}
+@media(max-width:860px){
+  html[data-wf-theme] .wf-map{gap:12px}
+  html[data-wf-theme] .wf-map-search{flex:1 1 100%;max-width:none}
+  html[data-wf-theme] .wf-map-count{flex:1 1 100%;white-space:normal;overflow-wrap:anywhere}
+  html[data-wf-theme] .wf-map-view{display:none}
+  html[data-wf-theme] .wf-map-stack{
+    display:grid;order:2;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  }
+  html[data-wf-theme] .wf-map-body{order:3;flex:0 0 auto}
+  html[data-wf-theme] .wf-map-warnings{order:4}
+  html[data-wf-theme] .wf-map-legend{order:5}
+  html[data-wf-theme] .wf-map-card:hover{transform:none}
+  html[data-wf-theme] .wf-map-node:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-wf-theme] .wf-map-stage,html[data-wf-theme] .wf-map-card,html[data-wf-theme] .wf-map-btn,
+  html[data-wf-theme] .wf-map-filter,html[data-wf-theme] .wf-map-input,html[data-wf-theme] .wf-map-copy{transition:none}
+  html[data-wf-theme] .wf-map-card:hover{transform:none}
+}

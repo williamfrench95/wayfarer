@@ -1,0 +1,47 @@
+[
+  {
+    "path": "cockpit-capacity.test.cjs",
+    "sha256": "11B2B01198A6A18A715C2A2AC780B3909E868BC4F1C034FEDCD89671D79CE2BA",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "cockpit-chat.policy.test.cjs",
+    "sha256": "EFE182B924FCB0DEE60C9A032771BCBD0022E5F5C60FE9D11B7F033E21785099",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "cockpit-policy.test.cjs",
+    "sha256": "8DD4906194C99D4981A944F93B8AAE1D137A9EC9AC47AAE8D9FAF02D87B550E9",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "resource-costs.test.cjs",
+    "sha256": "36419BD25BBC285687C8A1E218C035788E8AEED16437BE905454AEAD7BCB23C3",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "resource-parsers.test.cjs",
+    "sha256": "9121AF9BFC54444162CABE3D55550CE191AC37EB635969EE456B60D86FF26042",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "resource-worker.test.cjs",
+    "sha256": "38CD88EB0A59E1F8DBC299974D9466ED870AB89B5D496D90B7374FC8A0694B8E",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "selective-bridge.dashboard.test.js",
+    "sha256": "0CBC382935CCA4AA5F4CC5343A42CB536D8FEBA918E39442ECA748D72D4A26B0",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "selective-bridge.test.js",
+    "sha256": "6732711FE5ED83E6A2C7FFD3F3D71FDA2E8B0E155D16EEBDC150C7A29827F135",
+    "role": "additional-current-source-test"
+  },
+  {
+    "path": "selective-bridge.wayfarer.test.cjs",
+    "sha256": "93AB74D08442173ECB8348CE11227CFD0D39C661EC684A9A2930AF50373D45D5",
+    "role": "additional-current-source-test"
+  }
+]

@@ -1,0 +1,674 @@
+{
+  "candidateVersion": "1.9.0",
+  "sourceHead": "401f1ca901df0dc6ff08c8104fda060619ce14ea",
+  "sourcePackageManifestSha256": "e551959135df081c3eeea76739853ec358c3595575efb0f81daea301b87f6d07",
+  "candidateReportedTests": {
+    "files": [
+      ".dashboard-build/operations-reconnect.test.cjs",
+      "cockpit-agy-guard.test.cjs",
+      "cockpit-agy-worker.test.cjs",
+      "cockpit-artifact-inspector.test.cjs",
+      "cockpit-artifacts.test.cjs",
+      "cockpit-build-worker.test.cjs",
+      "cockpit-capacity.test.cjs",
+      "cockpit-chat.interactive.test.cjs",
+      "cockpit-chat.policy.test.cjs",
+      "cockpit-chat.test.cjs",
+      "cockpit-chat-steering.test.cjs",
+      "cockpit-child-chats.test.cjs",
+      "cockpit-child-routes.test.cjs",
+      "cockpit-claude-interactive.test.cjs",
+      "cockpit-claude-planning.test.cjs",
+      "cockpit-claude-review.test.cjs",
+      "cockpit-codex-interactive.test.cjs",
+      "cockpit-context.test.cjs",
+      "cockpit-context-compiler.test.cjs",
+      "cockpit-delivery.test.cjs",
+      "cockpit-dsh.test.cjs",
+      "cockpit-git-context.test.cjs",
+      "cockpit-memory.integration.test.cjs",
+      "cockpit-memory.test.cjs",
+      "cockpit-native-capability.test.cjs",
+      "cockpit-native-history.test.cjs",
+      "cockpit-native-sessions.test.cjs",
+      "cockpit-plan-mcp.test.cjs",
+      "cockpit-planning.test.cjs",
+      "cockpit-plan-workers.test.cjs",
+      "cockpit-policy.test.cjs",
+      "cockpit-policy-continuity.test.cjs",
+      "cockpit-relay.test.cjs",
+      "cockpit-services.test.cjs",
+      "cockpit-topology.test.cjs",
+      "cockpit-worker-routing.test.cjs",
+      "cockpit-workmap.test.cjs",
+      "cockpit-workspace-inventory.test.cjs",
+      "cockpit-worktree-inspector.test.cjs",
+      "compaction.bridge.test.cjs",
+      "compaction.test.cjs",
+      "resource-agy.test.cjs",
+      "resource-costs.test.cjs",
+      "resource-parsers.test.cjs",
+      "resource-worker.test.cjs",
+      "selective-bridge.dashboard.test.js",
+      "selective-bridge.test.js",
+      "selective-bridge.wayfarer.test.cjs",
+      "wayfarer.rich.test.cjs"
+    ],
+    "pass": 1101,
+    "fail": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0,
+    "exit": 0,
+    "separateEvidence": [
+      ".dashboard-build/wayfarer-reconnect.test.cjs",
+      ".dashboard-build/wayfarer-question-placement.test.cjs",
+      ".dashboard-build/wayfarer-projects.test.cjs",
+      ".dashboard-build/wayfarer-delivery.test.cjs"
+    ],
+    "missingPlanned": []
+  },
+  "files": [
+    {
+      "path": ".dashboard-build/baseline.js",
+      "sha256": "9af5095e80828199e75fe36e0b7c1fefa71c74088e937963c75904c2af5d24be",
+      "bytes": 17670,
+      "role": "build-input"
+    },
+    {
+      "path": ".dashboard-build/build.py",
+      "sha256": "681cfde6981f5f446a58318a9e8ceaf5ac3c64fb51966d53ca300ab9a78a246c",
+      "bytes": 28234,
+      "role": "build-input"
+    },
+    {
+      "path": ".dashboard-build/dashboard-backend.txt",
+      "sha256": "af177ecfb34532cffecdbd3e5319e69b7123182d660c19fff54bd63b6336f0e6",
+      "bytes": 24811,
+      "role": "build-input"
+    },
+    {
+      "path": ".dashboard-build/dashboard.html",
+      "sha256": "40ac4f0a64b9698afca0b48b65a842d2f46d82e63716020829b74f7482ae7081",
+      "bytes": 61148,
+      "role": "build-input"
+    },
+    {
+      "path": ".dashboard-build/native-worker-ui.test.cjs",
+      "sha256": "2e159acb7e784d3633b04c8e365b83ceb60fc59b5320054713da6a970f8b3e44",
+      "bytes": 13375,
+      "role": "build-input"
+    },
+    {
+      "path": ".dashboard-build/operations-reconnect.test.cjs",
+      "sha256": "000360801c3df527d341a78ab3c56132b445012f9b33bc01ae3e3b37c63714a3",
+      "bytes": 14120,
+      "role": "test"
+    },
+    {
+      "path": ".dashboard-build/wayfarer-delivery.test.cjs",
+      "sha256": "12c20caef172754e056266e0ab3c2fd2406b59eaede825b0cfd23e3b83fd1acd",
+      "bytes": 65410,
+      "role": "test"
+    },
+    {
+      "path": ".dashboard-build/wayfarer-projects.test.cjs",
+      "sha256": "775d9a46c0c5afb4e16ab9f34451df8baa3f70adfc05b4d554d3cbbd6bd732b8",
+      "bytes": 24117,
+      "role": "test"
+    },
+    {
+      "path": ".dashboard-build/wayfarer-question-placement.test.cjs",
+      "sha256": "2ba57fdb9b88bb80543d5336df2bd4bbf67ddaeef34d2663463c74727ca3ecc1",
+      "bytes": 14115,
+      "role": "test"
+    },
+    {
+      "path": ".dashboard-build/wayfarer-reconnect.test.cjs",
+      "sha256": "8429424b14bd0ec6e085cd3d05b950bf51fe4592a7078dc113da27df901abee2",
+      "bytes": 13229,
+      "role": "test"
+    },
+    {
+      "path": ".dashboard-build/wayfarer-steering.test.cjs",
+      "sha256": "e6deefe447b7575530d8650ab46d78db1bc0a3c028e2d0b7a706ec3062c52597",
+      "bytes": 25107,
+      "role": "build-input"
+    },
+    {
+      "path": "bridge-ui/Archivo-Variable.ttf",
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "bytes": 658596,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/FamiljenGrotesk-Variable.ttf",
+      "sha256": "2d25fc41321a04561fab20a90fc8bc9ed4d1c0743fe8ba76cc51cd3632138b80",
+      "bytes": 90048,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/JetBrainsMono-Variable.ttf",
+      "sha256": "662a196d58f1183bf2d77428b6d5283fe3f45161ab021bea4036bc98e5cac016",
+      "bytes": 303144,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/operations.css",
+      "sha256": "ac370795490c1a2dc7f82c5dff1f7b8d8a8b105c3993b636fa56ba0227b141ab",
+      "bytes": 17592,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/operations.html",
+      "sha256": "5acfd8a76adf528b6f41878d0d58c944b2a23c42bc0bf5e98dee6a4247175ef7",
+      "bytes": 10815,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/operations.js",
+      "sha256": "a7cce6a5264e419dd50e9c5b220466c72c622491906f0f470bd57e587f2a5abe",
+      "bytes": 51271,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer-controls.css",
+      "sha256": "975c6355a3a413c99730e62330c8ca7995ad5244382becf623cdbe18e77bfe20",
+      "bytes": 5278,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer-controls.js",
+      "sha256": "462c526e4c822eed8a724a8962862c2278d45e7c3f5f4e784b81a827f54b8809",
+      "bytes": 7622,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer-map.css",
+      "sha256": "44273b3e620466de2f492de06d7092efd6616c3b0cd23cca3c108b94fbbe84ad",
+      "bytes": 23986,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer-map.js",
+      "sha256": "341acc478786a7c60e3716923a55639e1389e17178b75277c2f4895709fe8642",
+      "bytes": 75600,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer-shell.css",
+      "sha256": "d760d67eac048fb39a6a833b9aa3f6dcc97fc89f01ca51d3d798404615ff67f6",
+      "bytes": 30449,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer-shell.js",
+      "sha256": "38bea35a35a7ea669d5c2c45e1dd0fe8d75721ab322ebef9f4848c33f5b205c6",
+      "bytes": 6449,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer.css",
+      "sha256": "5ed0cf7e88e4a8035d01a2527ebb29eae516dddb23ee3799556e7e8ed144723a",
+      "bytes": 59971,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer.html",
+      "sha256": "234db22f8a51b72c0e134fbf4072bfd8179150172cdfd35a2fe4eeff4cc4b138",
+      "bytes": 28214,
+      "role": "runtime"
+    },
+    {
+      "path": "bridge-ui/wayfarer.js",
+      "sha256": "86b3b8cef01d4ff4f7e855520b28598f1c344c94ae1fec1a4ff3e9799875289f",
+      "bytes": 355353,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-agy-guard.cjs",
+      "sha256": "03b04b7116ff22f645dbe9e108dd0a774d568dc8720a2258b55c60ca798534d6",
+      "bytes": 4958,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-agy-guard.test.cjs",
+      "sha256": "14cd206c3cc9409fea02936f4e5a1b6743790248670ee9bc54c82284370886ec",
+      "bytes": 1247,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-agy-worker.cjs",
+      "sha256": "fea7b5f51ef0951624eea4333633038555e793cc870c5f9c65d0e2b3b7fc90f1",
+      "bytes": 34207,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-agy-worker.test.cjs",
+      "sha256": "db58416b299844dcbf0019b3b8231eb340a5e7c5d88412239de2d5672da832ad",
+      "bytes": 37875,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-artifact-inspector.cjs",
+      "sha256": "6f0324601b79f1e83cef1bcfbca466cdcc53e0085938a6148d37b354b462897b",
+      "bytes": 20951,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-artifact-inspector.test.cjs",
+      "sha256": "6a772212eb7d0b09155bac803b628fd461dd032e2378448660caf86d283266b0",
+      "bytes": 12803,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-artifacts.cjs",
+      "sha256": "f81d971f39d411de26200022ec62f870c0dbbebbe6bfa83ebdd128b8a00ee779",
+      "bytes": 39681,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-artifacts.test.cjs",
+      "sha256": "530ff40a854aaed5e37158023425fc223ed0db0bfc00c870b01e84d7340f1812",
+      "bytes": 28866,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-build-worker.test.cjs",
+      "sha256": "736483d3874cb8c8ed16072ce3701e70d523893debcedef2a2db92cdf1766687",
+      "bytes": 29129,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-chat-steering.test.cjs",
+      "sha256": "6a1a40313c85191656e9a17114e5be3ea397c9cbb68d1abdf01075cad9d4f612",
+      "bytes": 36522,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-chat.cjs",
+      "sha256": "a0fb745c419d21c537eb6fd337f1259995538baa102054b74a08e790c5825b28",
+      "bytes": 367585,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-chat.interactive.test.cjs",
+      "sha256": "0cffb1c65157e3a92dacb25d391875552f45c29e44be1b632468d610a0872789",
+      "bytes": 57907,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-chat.test.cjs",
+      "sha256": "1cd473a676f8660c2309dd088160168131ad128bebd9edf6023b8bbaae4706e4",
+      "bytes": 48610,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-child-chats.cjs",
+      "sha256": "1330e8458b3acbfcfaaa4627236680dcbe937fc0e3065497eb04b5da59819396",
+      "bytes": 6577,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-child-chats.test.cjs",
+      "sha256": "299a1eb5ac94090731608567c69a8fb315ff7918abf851ac6d86d2d76ed5a362",
+      "bytes": 9451,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-child-routes.test.cjs",
+      "sha256": "90bba5a4b947d995a941dcb1ffff3ca3e4e68702c66fe32cb2179c7fb55315e4",
+      "bytes": 19600,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-claude-interactive.cjs",
+      "sha256": "d85357329b600f35c0f61e8816db15cf4947c6a06473bc35b9014e76be8aaaa8",
+      "bytes": 126115,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-claude-interactive.test.cjs",
+      "sha256": "3d76296ce9e30bcc593b36cca9deeb28742acccbb0105dac10052b942d1e8eb9",
+      "bytes": 141537,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-claude-planning.test.cjs",
+      "sha256": "d710ce0aa94fcb38f4c853d73e2f1126b44288db7485e6aaa1c7d2ebce2c8c0e",
+      "bytes": 58228,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-claude-review.cjs",
+      "sha256": "7916235dd7759486aa097184b03d5203d5a927f447e78a0cf8042d20537aaa16",
+      "bytes": 50390,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-claude-review.test.cjs",
+      "sha256": "243f1d083f3b81ffee339734048d3600a183feb704588a594b0ee1c22d95b13d",
+      "bytes": 43687,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-codex-interactive.cjs",
+      "sha256": "5050630715cca2b33c2c68ebf6a731e6d3ed572c694d68dfb08fc685030e6d74",
+      "bytes": 114432,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-codex-interactive.test.cjs",
+      "sha256": "ea4c4abab09193c0e0781b56db50c70a980d4a6445c8e6cb2d2ab49ccd9794f9",
+      "bytes": 97803,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-context-compiler.cjs",
+      "sha256": "f38c6e103558f1565c2e9b6bedbf5e8a6fdb5aef7cf95b3883b04361e8a4b3b4",
+      "bytes": 28566,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-context-compiler.test.cjs",
+      "sha256": "468dcd8f23af2fa370bf5378599fa2fc797715b82f3bb3af9b5434a00af667fc",
+      "bytes": 28037,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-context.test.cjs",
+      "sha256": "dd7530a322add5e685f15afcbb8016184ba9f22a1dc4d0b68fce7c9e7b2c64e0",
+      "bytes": 18126,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-delivery.test.cjs",
+      "sha256": "6827a5ce1e1e7a56e3ee32624049bcdb01738faebae5f7639aedc4f04aa4ce9c",
+      "bytes": 28707,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-dsh-runner.py",
+      "sha256": "663bbf5c1d0a184f1fbbbe628195d178cd8d2a97cfe7162df9f446357dca2f7a",
+      "bytes": 26372,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-dsh-runner.test.py",
+      "sha256": "90596369ee8adb9986a18fb42b8b6953b3b45e730cac3e8a01bf68001eea26ba",
+      "bytes": 8168,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-dsh.cjs",
+      "sha256": "d79c632fc3af46d7b3211edbedf68a42174e39ee8761a62996e9f7877df9b68a",
+      "bytes": 15162,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-dsh.patch.yml",
+      "sha256": "acea755df1a751086239e9eb2d6eb1117bce49755612d07fb75edb9e957d0dfc",
+      "bytes": 2321,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-dsh.test.cjs",
+      "sha256": "13357496ffb48fb0213c438f3f67a578b294247a91d92d6464af164df4df7b98",
+      "bytes": 19786,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-git-context.cjs",
+      "sha256": "386fa82aa43a266c41d0de617222be0bd61f52806496522c7245c2c6bcad9008",
+      "bytes": 21554,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-git-context.test.cjs",
+      "sha256": "c02c8fa4eb55cb61e45619df69fcf24ae20d778da55a3e19182a5ac5a7fea1a6",
+      "bytes": 18462,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-memory.cjs",
+      "sha256": "b8dd4b7dc449ef7a14e740f0c4d2c9b26036aba089ed472ae9eef37d1b5a24e8",
+      "bytes": 25737,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-memory.integration.test.cjs",
+      "sha256": "49a530ce12936e5cec35a98ac9b40228d62995adb62438a03b27cc3bf1b8ccd3",
+      "bytes": 27161,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-memory.test.cjs",
+      "sha256": "47f1c43f857efb2a46bc249e6c34e27ba6e1f06de029ba864e35a292dce963f2",
+      "bytes": 19569,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-native-capability.test.cjs",
+      "sha256": "d9fb0001bb1bffcc4de74485020e0dc2b4133f8346a0bcc6a518fa0f93b81acf",
+      "bytes": 25758,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-native-history.cjs",
+      "sha256": "c124977120e4e1475e81d81c05ea07624fb3666e21645b12f5d1e6a22269b332",
+      "bytes": 31382,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-native-history.test.cjs",
+      "sha256": "8fee285a15f1e8b5a6f2f108cbad87f88707aa66b862a320a3c8e51e868991f7",
+      "bytes": 28828,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-native-sessions.test.cjs",
+      "sha256": "d689e368e6d2197b3b63014e5383986711e0732f95e0b94e69f5b14a39ca886f",
+      "bytes": 43260,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-plan-mcp.cjs",
+      "sha256": "ed39647a62177ccddfe8f529eca2e57d9655c19cc377cf482461c59f7aff12bb",
+      "bytes": 38240,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-plan-mcp.test.cjs",
+      "sha256": "d16bcde3d51e1fb5da3a0079c6b80dec18d1adb390f9631c2d258032dde64584",
+      "bytes": 34806,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-plan-workers.cjs",
+      "sha256": "54f4f36e1a5dc1c599f7f1bac9dec6c264dcecf31c607a535d5eea9a1136faab",
+      "bytes": 61544,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-plan-workers.test.cjs",
+      "sha256": "e1770c2c7c0cdea7d1e637e77e617a1cfc8e10a77179688799c1c2f1998cd1c5",
+      "bytes": 74043,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-planning.test.cjs",
+      "sha256": "e7b6d17a24fd5dfb50b9ab853a5b31386fba6458603caedf9ccdfdbcb2e3054a",
+      "bytes": 79943,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-policy-continuity.test.cjs",
+      "sha256": "0177cb2a727e7b31592087094a2df6036fc2693cbf9197e7ce44b395cf3a0e24",
+      "bytes": 14629,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-policy.cjs",
+      "sha256": "186ee15aef3e2be67a658a7844999efc532a5a2de97c4a80c0c8c7c0556e77a9",
+      "bytes": 17219,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-relay.cjs",
+      "sha256": "f38d72e4c92f114709e10950a94f6c632828fd341c00b6fccc6f02724f9772a6",
+      "bytes": 14111,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-relay.test.cjs",
+      "sha256": "599b958700e5aad42c5946e876cdbb4593ffeef6332df6ef20d9ac17ca3e8127",
+      "bytes": 27213,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-services.cjs",
+      "sha256": "a03188366ca4dde03803d757c6b47a8717772d1fb865bb9f724ab8ab7e308517",
+      "bytes": 76312,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-services.test.cjs",
+      "sha256": "642e0fb6e10bfe80a45e49da3d349408050cf8fe95272a4ab0f11c6aa96ae1f3",
+      "bytes": 50247,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-topology.cjs",
+      "sha256": "fc204082033adb93b43949da6e20d4a041b1786d60a807504773ce5c9604e382",
+      "bytes": 47244,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-topology.test.cjs",
+      "sha256": "60a1c3a5125f24cc9cbc2b2028dffa5c948a682b3292e319259db093fc93e414",
+      "bytes": 32747,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-worker-routing.cjs",
+      "sha256": "17c019835a06c6cd49d576b5bb45f6a6723b89f536059e60922f283a534e6bed",
+      "bytes": 6846,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-worker-routing.test.cjs",
+      "sha256": "ec64d24bd8ef2bfaf82eb85f40b2286e804f6f3ace1305295d8a34c2a9eb9964",
+      "bytes": 11563,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-workmap.cjs",
+      "sha256": "1a1051826a1fdcaaeb24375386396e40d4f22a4e589deb419790f6014edcc099",
+      "bytes": 17859,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-workmap.test.cjs",
+      "sha256": "d675645f1fa88c8446820fc5e0c206ad251358b0db418a4a4cc48ab38dd321a5",
+      "bytes": 14708,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-workspace-inventory.cjs",
+      "sha256": "799011e111e853e032924bfa8a19b1d82d3b8d7546313bc0cda57fc87e0dac7e",
+      "bytes": 10643,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-workspace-inventory.test.cjs",
+      "sha256": "e28f72be66fab864c5a2a8f0d421cbc926515582b74bc287b1cb82d9eeb9276d",
+      "bytes": 10198,
+      "role": "test"
+    },
+    {
+      "path": "cockpit-worktree-inspector.cjs",
+      "sha256": "bc93ef6d35e7ce58f616722e2d8b7538682941f479331fc01c99759a1e600b4e",
+      "bytes": 52318,
+      "role": "runtime"
+    },
+    {
+      "path": "cockpit-worktree-inspector.test.cjs",
+      "sha256": "85c74064aa66d2c91a3698b6ecafdabb13acea1677bcf533db261b20409ca6a1",
+      "bytes": 39857,
+      "role": "test"
+    },
+    {
+      "path": "compaction.bridge.test.cjs",
+      "sha256": "e595ce4c065d693cf2f264f01f6c4073abc6bd545ea3d9e8ad94a190d5b31244",
+      "bytes": 8500,
+      "role": "test"
+    },
+    {
+      "path": "compaction.cjs",
+      "sha256": "71726c98fe48fc97ba1d1d51ced2e6f86b9d03ce4aca339603a0beb5c6706bb5",
+      "bytes": 14867,
+      "role": "runtime"
+    },
+    {
+      "path": "compaction.test.cjs",
+      "sha256": "dc33a08d019fce85ee0ebc28577d1d19204ef353be2a7755a79737738e0fffe1",
+      "bytes": 13391,
+      "role": "test"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "926e4d99bd0784d8116bc9ec34d915017fa47bd76f7cb3a6ac2e169387d79767",
+      "bytes": 52350,
+      "role": "runtime"
+    },
+    {
+      "path": "package.json",
+      "sha256": "77cd4474762834ede9d52d78e2e5d3bc85eb9f2eb4d883330186a160dd7847d7",
+      "bytes": 422,
+      "role": "runtime"
+    },
+    {
+      "path": "resource-agy.cjs",
+      "sha256": "85814b9749c010f5a9c9fdc45fe5848a2869c7d7067561c0798a8d74daffff44",
+      "bytes": 5168,
+      "role": "runtime"
+    },
+    {
+      "path": "resource-agy.test.cjs",
+      "sha256": "7268f8fb1d4dde4951a2060cd671f18b41b9fd516a2dd7153f97879eb0f9b692",
+      "bytes": 6618,
+      "role": "test"
+    },
+    {
+      "path": "resource-costs.cjs",
+      "sha256": "977bc561485af7844fe713da0165b18b4c425f7dfd79fa1d9f4797c6140e962e",
+      "bytes": 1720,
+      "role": "runtime"
+    },
+    {
+      "path": "resource-parsers.cjs",
+      "sha256": "01bccc4429419ed6cd83091e091afe1fed328d82b45bf786801b9dcfc44624ce",
+      "bytes": 16260,
+      "role": "runtime"
+    },
+    {
+      "path": "resource-worker.cjs",
+      "sha256": "5243279a7bd974ebb33727132504e80d27514b2456e9ec793ea9e983e150ebb9",
+      "bytes": 53514,
+      "role": "runtime"
+    },
+    {
+      "path": "selective-bridge.js",
+      "sha256": "582d7488701974b8511740c8910db373a837d788955a0c2e457aa4f95a4a373b",
+      "bytes": 106137,
+      "role": "runtime"
+    },
+    {
+      "path": "wayfarer.rich.test.cjs",
+      "sha256": "8be423911a27a8dcd2d86e71c1aab4a90669ea0b372a18193b3f47849c89213d",
+      "bytes": 31046,
+      "role": "test"
+    }
+  ],
+  "note": "Import baseline only. Standalone changes need separate verification. No private state imported."
+}

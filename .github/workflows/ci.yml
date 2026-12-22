@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    # Skip automatic runs while the repository is private; runs automatically once public
+    # (or on manual workflow_dispatch).
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies (no lifecycle scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Build console bundle and verify manifest
+        run: npm run build
+
+      - name: Refuse a stale bundle or manifest
+        run: git diff --exit-code
+
+      - name: Lint (correctness and size limits)
+        run: npm run lint
+
+      - name: Run full verification suite (Node, Playwright, and Python tests)
+        run: npm test

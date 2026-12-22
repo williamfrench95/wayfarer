@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wayfarer · Operations</title>
+<!-- Favicons are inlined as data: URIs (permitted by the existing img-src
+     CSP) so the tab and Chrome --app window carry the Wayfarer mark (Chrome uses
+     the 16/32 px favicon for --app windows; only an installed PWA reads manifest
+     icons) without
+     touching the asset whitelist in the deliverable. Regenerate with
+     tools/make-icon.py; see docs/launcher-recovery.md for the file-based
+     follow-up. -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0C0E13">
+<!-- Per-page template placeholders. The bridge replaces every __NONCE__ with the
+     fresh per-process dashboard secret when this document is served, so a page
+     loaded after a daemon restart always carries the current token. Nothing here
+     is written to a log, a cookie or browser storage. -->
+<meta name="dashboard-token" content="__NONCE__">
+<meta name="ops-chat" content="/dashboard">
+<meta name="ops-snapshot" content="/dashboard/api/snapshot">
+<!-- First-visit default: light. The preference is read from the same key the
+     Wayfarer shell owns, so an operator's explicit choice follows them between
+     the chat surface and the diagnostic surface. This guard only sets the
+     attribute operations.css keys on, before the first paint. -->
+<script nonce="__NONCE__">
+(function(){var s='light';try{s=localStorage.getItem('wayfarer.theme.v1')||'light';}catch(e){}if(s==='system')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-wf-theme',s==='dark'?'dark':'light');})();
+</script>
+<style nonce="__NONCE__">
+  html[data-wf-theme="light"]{color-scheme:light;background:#fbfafd}
+  html[data-wf-theme="dark"]{color-scheme:dark;background:#141419}
+</style>
+<link rel="stylesheet" href="/dashboard/assets/operations.css" nonce="__NONCE__">
+<script src="/dashboard/assets/operations.js" nonce="__NONCE__" defer></script>
+</head>
+<body>
+<svg class="ops-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="ops-i-back" viewBox="0 0 24 24"><path d="M10 5 5 10l5 5"/><path d="M5 10h8a6 6 0 0 1 6 6v2"/></symbol>
+  <symbol id="ops-i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 5v5h-5"/></symbol>
+  <symbol id="ops-i-power" viewBox="0 0 24 24"><path d="M12 4v8"/><path d="M7.5 7a7 7 0 1 0 9 0"/></symbol>
+  <symbol id="ops-i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></symbol>
+  <symbol id="ops-i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19h18z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="ops-i-tree" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M8.2 6H13a5 5 0 0 1 5 5v-1.8"/></symbol>
+</svg>
+
+<div class="ops-app" id="ops-app">
+  <header class="ops-top">
+    <a class="ops-btn ghost ops-back" id="ops-chat" href="/dashboard">
+      <svg class="ops-icon" aria-hidden="true"><use href="#ops-i-back"></use></svg><span class="ops-btn-label">Chat</span>
+    </a>
+    <div class="ops-brand">
+      <svg class="ops-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.8 13.8 8.4 15.6l1.8-5.4z"/></svg>
+      <span class="ops-brand-name">Operations</span>
+      <span class="ops-brand-sub">Local bridge diagnostics</span>
+    </div>
+    <p class="ops-crumb" id="ops-crumb">Connecting to the local bridge…</p>
+    <div class="ops-top-actions">
+      <span class="ops-status" id="ops-status" role="status" aria-live="polite"><span class="ops-dot" aria-hidden="true"></span><span id="ops-status-text">Connecting</span></span>
+      <button type="button" class="ops-btn" id="ops-reload">
+        <svg class="ops-icon" aria-hidden="true"><use href="#ops-i-refresh"></use></svg><span class="ops-btn-label">Reload snapshot</span>
+      </button>
+      <label class="ops-theme" for="ops-theme">
+        <span class="ops-theme-label">Theme</span>
+        <select class="ops-theme-select" id="ops-theme" aria-label="Theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="ops-main">
+    <p class="ops-notice" id="ops-notice" role="status" aria-live="polite"></p>
+
+    <!-- Health and quota at a glance. Every value is a field the snapshot
+         already publishes; an unreported field stays a dash and never a zero. -->
+    <section class="ops-strip" aria-label="Health and quota summary">
+      <div class="ops-tile">
+        <span class="ops-tile-label">Bridge</span>
+        <span class="ops-tile-value ops-data" id="ops-bridge-value">—</span>
+        <span class="ops-tile-note" id="ops-bridge-note">Waiting for the first reading</span>
+      </div>
+      <div class="ops-tile">
+        <span class="ops-tile-label">Requests</span>
+        <span class="ops-tile-value ops-data" id="ops-requests-value">—</span>
+        <span class="ops-tile-note" id="ops-requests-note">Since daemon start</span>
+      </div>
+      <div class="ops-tile">
+        <span class="ops-tile-label">In flight</span>
+        <span class="ops-tile-value ops-data" id="ops-flight-value">—</span>
+        <span class="ops-tile-note" id="ops-flight-note">Live bridge connections</span>
+      </div>
+      <div class="ops-tile">
+        <span class="ops-tile-label">Pending</span>
+        <span class="ops-tile-value ops-data" id="ops-pending-value">—</span>
+        <span class="ops-tile-note" id="ops-pending-note">Requests still accepting a body</span>
+      </div>
+      <div class="ops-tile">
+        <span class="ops-tile-label">Codex window</span>
+        <span class="ops-tile-value ops-data" id="ops-codex-value">—</span>
+        <progress class="ops-bar" id="ops-codex-meter" max="100" aria-label="Codex window remaining" hidden></progress>
+        <span class="ops-tile-note" id="ops-codex-note">Waiting for local rate-limit events</span>
+      </div>
+      <div class="ops-tile">
+        <span class="ops-tile-label">Claude window</span>
+        <span class="ops-tile-value ops-data" id="ops-claude-value">—</span>
+        <progress class="ops-bar" id="ops-claude-meter" max="100" aria-label="Claude window remaining" hidden></progress>
+        <span class="ops-tile-note" id="ops-claude-note">Waiting for account observation</span>
+      </div>
+      <div class="ops-tile">
+        <span class="ops-tile-label">DeepSeek balance</span>
+        <span class="ops-tile-value ops-data" id="ops-ds-value">—</span>
+        <span class="ops-tile-note" id="ops-ds-note">Waiting for reported usage</span>
+      </div>
+      <div class="ops-tile">
+        <span class="ops-tile-label">Resource faults</span>
+        <span class="ops-tile-value ops-data" id="ops-faults-value">—</span>
+        <span class="ops-tile-note" id="ops-faults-note">Local index reader</span>
+      </div>
+    </section>
+
+    <section class="ops-panel" aria-labelledby="ops-providers-title">
+      <div class="ops-panel-head">
+        <h2 class="ops-panel-title" id="ops-providers-title">Provider usage</h2>
+        <span class="ops-panel-note" id="ops-providers-note">Reported counters and quota windows from the local index</span>
+      </div>
+      <div class="ops-providers" id="ops-providers"></div>
+    </section>
+
+    <div class="ops-panels">
+      <section class="ops-panel" aria-labelledby="ops-active-title">
+        <div class="ops-panel-head">
+          <h2 class="ops-panel-title" id="ops-active-title">Active work</h2>
+          <span class="ops-panel-note" id="ops-active-note">Requests in flight right now</span>
+        </div>
+        <div class="ops-list" id="ops-active"></div>
+        <details class="ops-sub" id="ops-recent-box" hidden>
+          <summary class="ops-sub-head"><span>Recently finished</span><span class="ops-sub-note" id="ops-recent-note"></span></summary>
+          <div class="ops-list" id="ops-recent"></div>
+        </details>
+      </section>
+
+      <section class="ops-panel" aria-labelledby="ops-events-title">
+        <div class="ops-panel-head">
+          <h2 class="ops-panel-title" id="ops-events-title">Recent failures and events</h2>
+          <span class="ops-panel-note" id="ops-events-note">Transport events this session</span>
+        </div>
+        <div class="ops-list" id="ops-events"></div>
+      </section>
+    </div>
+
+    <!-- Both folds below act on the daemon or the ecosystem, so they start
+         closed: an operator reaches the destructive control deliberately. -->
+    <details class="ops-fold" id="ops-topology">
+      <summary class="ops-fold-head">
+        <svg class="ops-icon" aria-hidden="true"><use href="#ops-i-tree"></use></svg>
+        <span class="ops-fold-title">Topology</span>
+        <span class="ops-fold-note" id="ops-topology-note">Worktrees, handoff files and the last scan</span>
+      </summary>
+      <div class="ops-fold-body">
+        <p class="ops-hint" id="ops-topology-hint"></p>
+        <div class="ops-tablewrap">
+          <table class="ops-table">
+            <caption class="ops-sr">Ecosystem worktrees reported by the local scan</caption>
+            <thead><tr><th scope="col">Branch</th><th scope="col">Head</th><th scope="col">State</th><th scope="col">Path</th></tr></thead>
+            <tbody id="ops-worktrees"></tbody>
+          </table>
+        </div>
+        <h3 class="ops-sub-title">Handoff and runtime files</h3>
+        <div class="ops-list" id="ops-files"></div>
+      </div>
+    </details>
+
+    <details class="ops-fold" id="ops-daemon">
+      <summary class="ops-fold-head">
+        <svg class="ops-icon" aria-hidden="true"><use href="#ops-i-power"></use></svg>
+        <span class="ops-fold-title">Daemon</span>
+        <span class="ops-fold-note" id="ops-daemon-note">Version, coverage and the local actions</span>
+      </summary>
+      <div class="ops-fold-body">
+        <dl class="ops-facts" id="ops-daemon-facts"></dl>
+        <div class="ops-actions">
+          <button type="button" class="ops-btn" id="ops-refresh">
+            <svg class="ops-icon" aria-hidden="true"><use href="#ops-i-pulse"></use></svg><span class="ops-btn-label">Refresh readings</span>
+          </button>
+          <button type="button" class="ops-btn danger" id="ops-restart" disabled>
+            <svg class="ops-icon" aria-hidden="true"><use href="#ops-i-power"></use></svg><span class="ops-btn-label">Restart when idle</span>
+          </button>
+        </div>
+        <p class="ops-hint" id="ops-action-note" role="status" aria-live="polite"></p>
+        <p class="ops-hint">Refresh re-runs the local resource scan and may queue an account check, which keeps its five-minute minimum. Restart closes the listener only when nothing is in flight; the supervisor relaunches the bridge.</p>
+      </div>
+    </details>
+
+    <p class="ops-foot" id="ops-foot"></p>
+  </main>
+</div>
+
+<noscript>
+  <p class="ops-notice">Operations reads the live bridge snapshot over JavaScript. Telemetry and the chat surface remain available while scripting is blocked.</p>
+</noscript>
+</body>
+</html>

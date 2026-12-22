@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wayfarer</title>
+<!-- Favicons are inlined as data: URIs (permitted by the existing img-src
+     CSP) so the tab and Chrome --app window carry the Wayfarer mark (Chrome uses
+     the 16/32 px favicon for --app windows; only an installed PWA reads manifest
+     icons) without
+     touching the asset whitelist in the deliverable. Regenerate with
+     tools/make-icon.py; see docs/launcher-recovery.md for the file-based
+     follow-up. -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0C0E13">
+<!-- Per-page template placeholders. The bridge replaces every __NONCE__ with the
+     fresh per-process dashboard secret when this document is served, so a page
+     loaded after a daemon restart always carries the current token. Nothing
+     here is written to a log, a cookie or storage. -->
+<meta name="dashboard-token" content="__NONCE__">
+<meta name="wayfarer-base" content="/dashboard/api/chat">
+<meta name="wayfarer-operations" content="/dashboard?view=operations">
+<!-- The Memory inspector reads and writes the dashboard memory ledger, which
+     cockpit-chat.cjs mounts beside the conversation API at
+     /dashboard/api/chat/memory. The path is declared here once and centralized
+     again in bridge-ui/src/core/constants.js, so a backend rename is one edit in each
+     file; the panel falls back to the same default when this meta is absent. -->
+<meta name="wayfarer-memory" content="/dashboard/api/chat/memory">
+<!-- First-visit default: light. The preference is read from the shell's own
+     storage key; an explicit choice is applied before the first paint so the
+     studio composition never flashes the opposite scheme. The control itself
+     is the #wf-theme select in the header; this guard only sets the
+     attribute wayfarer-shell.css keys on. -->
+<script nonce="__NONCE__">
+(function(){var s='light';try{s=localStorage.getItem('wayfarer.theme.v1')||'light';}catch(e){}if(s==='system')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-wf-theme',s==='dark'?'dark':'light');})();
+</script>
+<style nonce="__NONCE__">
+  html[data-wf-theme="light"]{color-scheme:light;background:#fbfafd}
+  html[data-wf-theme="dark"]{color-scheme:dark;background:#141419}
+</style>
+<link rel="stylesheet" href="/dashboard/assets/wayfarer.css" nonce="__NONCE__">
+<script src="/dashboard/assets/wayfarer.js" nonce="__NONCE__" defer></script>
+<link rel="stylesheet" href="/dashboard/assets/wayfarer-shell.css" nonce="__NONCE__">
+<script src="/dashboard/assets/wayfarer-shell.js" nonce="__NONCE__" defer></script>
+<link rel="stylesheet" href="/dashboard/assets/wayfarer-map.css" nonce="__NONCE__">
+<script src="/dashboard/assets/wayfarer-map.js" nonce="__NONCE__" defer></script>
+<!-- The compact route control is its own pair. It only restyles and only
+     enhances the composer's existing ids, so the console stays usable when
+     either file is absent. -->
+<link rel="stylesheet" href="/dashboard/assets/wayfarer-controls.css" nonce="__NONCE__">
+<script src="/dashboard/assets/wayfarer-controls.js" nonce="__NONCE__" defer></script>
+</head>
+<body>
+<svg class="wf-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="wf-i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.8 13.8 8.4 15.6l1.8-5.4z"/></symbol>
+  <symbol id="wf-i-panel-left" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="wf-i-panel-right" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+  <symbol id="wf-i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></symbol>
+  <symbol id="wf-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.3-4.3"/></symbol>
+  <symbol id="wf-i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2h-4v5l-1 1-1-1v-5H7v-2l3-3z"/></symbol>
+  <symbol id="wf-i-archive" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="4" rx="1"/><path d="M5 9v10h14V9"/><path d="M10 13h4"/></symbol>
+  <symbol id="wf-i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.4 5.7"/><path d="M4 8v4h4"/></symbol>
+  <symbol id="wf-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="wf-i-branch" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M8.2 6H13a5 5 0 0 1 5 5v-1.8"/></symbol>
+  <symbol id="wf-i-send" viewBox="0 0 24 24"><path d="M4 20 20 12 4 4l3 8z"/><path d="M7 12h13"/></symbol>
+  <symbol id="wf-i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="wf-i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+  <symbol id="wf-i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 5v5h-5"/></symbol>
+  <symbol id="wf-i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="m14 6 3-3 4 4-3 3"/></symbol>
+  <symbol id="wf-i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="wf-i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="wf-i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h3.5l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="wf-i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="wf-i-memory" viewBox="0 0 24 24"><path d="M12 3.5 20 8l-8 4.5L4 8z"/><path d="M4 12.2 12 16.7l8-4.5"/><path d="M4 16.4 12 20.9l8-4.5"/></symbol>
+</svg>
+
+<div class="wf-app">
+  <header class="wf-top">
+    <button type="button" class="wf-iconbtn" id="wf-side-toggle" aria-pressed="false" aria-expanded="false" aria-controls="wf-side" aria-label="Projects and history" title="Projects and history">
+      <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-panel-left"></use></svg>
+    </button>
+    <div class="wf-brand">
+      <svg class="wf-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.8 13.8 8.4 15.6l1.8-5.4z"/></svg>
+      <span class="wf-brand-name">Wayfarer</span>
+    </div>
+    <p class="wf-crumb" id="wf-crumb">Connecting to the local bridge…</p>
+    <div class="wf-nav" role="group" aria-label="Wayfarer screens">
+      <button type="button" id="wf-tab-chat" aria-pressed="true" aria-controls="wf-body">Chat</button>
+      <button type="button" id="wf-tab-map" aria-pressed="false" aria-controls="wf-workmap">Work map</button>
+    </div>
+    <div class="wf-top-actions">
+      <label class="wf-theme" for="wf-theme">
+        <span class="wf-theme-label">Theme</span>
+        <select class="wf-theme-select" id="wf-theme" aria-label="Theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">System</option>
+        </select>
+      </label>
+      <div class="wf-search">
+        <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-search"></use></svg>
+        <label class="wf-sr" for="wf-query">Search conversations</label>
+        <input id="wf-query" type="search" autocomplete="off" placeholder="Search conversations">
+      </div>
+      <button type="button" class="wf-btn ghost" id="wf-context-toggle" aria-pressed="false" aria-controls="wf-context" aria-label="Context">
+        <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-panel-right"></use></svg><span class="wf-btn-label">Context</span>
+      </button>
+      <button type="button" class="wf-btn ghost" id="wf-memory-toggle" aria-pressed="false" aria-controls="wf-memory" aria-label="Memory" title="Memory inspector · shares the right drawer with Context">
+        <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-memory"></use></svg><span class="wf-btn-label">Memory</span>
+      </button>
+      <a class="wf-btn ghost" id="wf-operations" href="/dashboard?view=operations" aria-label="Operations">
+        <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-activity"></use></svg><span class="wf-btn-label">Operations</span>
+      </a>
+      <button type="button" class="wf-btn ghost" id="wf-help" aria-haspopup="dialog" aria-controls="wf-shortcuts" aria-expanded="false" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><span aria-hidden="true">?</span></button>
+    </div>
+  </header>
+
+  <div class="wf-banner" id="wf-banner" role="alert" hidden>
+    <span id="wf-banner-text"></span>
+    <button type="button" class="wf-btn" id="wf-banner-action" hidden></button>
+  </div>
+
+  <div class="wf-body" id="wf-body" data-context="closed" data-side="closed">
+    <button type="button" class="wf-scrim" id="wf-scrim" tabindex="-1" aria-hidden="true"></button>
+
+    <aside class="wf-side" id="wf-side" aria-label="Projects and conversations">
+      <div class="wf-seg wf-view" id="wf-view" role="group" aria-label="Library view">
+        <button type="button" id="wf-view-wayfarer" aria-pressed="true">Wayfarer</button>
+        <button type="button" id="wf-view-native" aria-pressed="false">Native history</button>
+      </div>
+
+      <div class="wf-viewpane" id="wf-view-wayfarer-pane">
+        <div class="wf-side-head">
+          <span class="wf-label">Projects</span>
+          <button type="button" class="wf-mini" id="wf-new-project" aria-label="New project" title="New project">
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-plus"></use></svg>
+          </button>
+        </div>
+        <div class="wf-group wf-projects" id="wf-projects"></div>
+        <hr class="wf-divider">
+        <div class="wf-side-head">
+          <span class="wf-label">Conversations</span>
+          <button type="button" class="wf-mini" id="wf-new-chat" aria-label="New conversation" title="New conversation">
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-edit"></use></svg>
+          </button>
+        </div>
+        <div class="wf-side-scroll">
+          <div class="wf-group" id="wf-pinned-group" hidden>
+            <span class="wf-label">Pinned</span>
+            <div class="wf-group" id="wf-pinned"></div>
+          </div>
+          <div class="wf-group" id="wf-recent-group">
+            <span class="wf-label">Recent</span>
+            <div class="wf-group" id="wf-sessions"></div>
+          </div>
+          <details class="wf-archived-group" id="wf-archived-group" hidden>
+            <summary class="wf-group-head"><span class="wf-label">Archived</span></summary>
+            <div class="wf-group" id="wf-archived"></div>
+          </details>
+        </div>
+      </div>
+
+      <div class="wf-viewpane" id="wf-view-native-pane" hidden>
+        <div class="wf-side-head">
+          <span class="wf-label">Native sessions</span>
+          <button type="button" class="wf-mini" id="wf-native-refresh" aria-label="Refresh native sessions" title="Refresh native sessions">
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-refresh"></use></svg>
+          </button>
+        </div>
+        <div class="wf-seg" id="wf-native-provider" role="group" aria-label="Native provider">
+          <button type="button" id="wf-native-codex" aria-pressed="true">Codex</button>
+          <button type="button" id="wf-native-claude" aria-pressed="false">Claude</button>
+        </div>
+        <button type="button" class="wf-btn primary wf-native-new-chat" id="wf-native-new-chat-sidebar">
+          <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-edit"></use></svg><span class="wf-btn-label">New Wayfarer chat</span>
+        </button>
+        <label class="wf-edits" id="wf-native-internal-row" for="wf-native-internal" hidden>
+          <input type="checkbox" id="wf-native-internal">
+          <span>Show internal sessions</span>
+        </label>
+        <p class="wf-note" id="wf-native-note"></p>
+        <div class="wf-side-scroll">
+          <div class="wf-group" id="wf-native-sessions"></div>
+          <button type="button" class="wf-btn ghost wf-native-more" id="wf-native-more" hidden>Load more</button>
+          <div class="wf-empty" id="wf-native-status" hidden></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="wf-main" id="wf-main">
+      <div class="wf-thread-head">
+        <button type="button" class="wf-parent-back" id="wf-parent-back" hidden>← Main chat</button>
+        <h1 id="wf-title">Conversations</h1>
+        <span class="wf-spacer"></span>
+        <span class="wf-status" id="wf-status" role="status" aria-live="polite"><span class="wf-dot"></span>Connecting</span>
+        <div class="wf-thread-actions">
+          <button type="button" class="wf-btn ghost" id="wf-menu-button" aria-haspopup="menu" aria-expanded="false" aria-label="Conversation actions" title="Conversation actions" disabled>
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-more"></use></svg><span class="wf-btn-label">More</span>
+          </button>
+          <button type="button" class="wf-btn ghost" id="wf-cancel" hidden>
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-stop"></use></svg><span class="wf-btn-label">Stop turn</span>
+          </button>
+          <!-- Every conversation action lives behind the one More button; the
+               Stop control stays outside because a running turn must keep its
+               own always-visible way out. Every id, label and handler this
+               script already reads is unchanged, and CSS can treat the popup
+               as .wf-menu with one .wf-menu-item per action. -->
+          <div class="wf-menu wf-action-host" id="wf-action-host" role="menu" aria-labelledby="wf-menu-button" hidden>
+            <div class="wf-menu-head" id="wf-menu-heading">Conversation actions</div>
+            <button type="button" class="wf-btn ghost wf-menu-item" id="wf-pin" role="menuitem" aria-pressed="false" disabled><svg class="wf-icon" aria-hidden="true"><use href="#wf-i-pin"></use></svg><span class="wf-btn-label">Pin</span></button>
+            <button type="button" class="wf-btn ghost wf-menu-item" id="wf-rename" role="menuitem" disabled>
+              <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-edit"></use></svg><span class="wf-btn-label">Rename</span>
+            </button>
+            <button type="button" class="wf-btn ghost wf-menu-item" id="wf-archive" role="menuitem" disabled><svg class="wf-icon" aria-hidden="true"><use href="#wf-i-archive"></use></svg><span class="wf-btn-label">Archive</span></button>
+            <button type="button" class="wf-btn ghost wf-menu-item" id="wf-branch" role="menuitem" disabled>
+              <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-branch"></use></svg><span class="wf-btn-label">Branch</span>
+            </button>
+            <button type="button" class="wf-btn ghost wf-menu-item" id="wf-clear" role="menuitem" disabled>
+              <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-trash"></use></svg><span class="wf-btn-label">Clear</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-workspace" id="wf-workspace" role="group" aria-label="Working folder" hidden>
+        <span>Working folder</span>
+        <strong id="wf-workspace-name"></strong>
+        <span class="wf-workspace-path" id="wf-workspace-path"></span>
+        <small>Chat groups do not change this folder.</small>
+      </div>
+
+      <div class="wf-thread" id="wf-thread" aria-live="polite" aria-relevant="additions text"></div>
+      <button type="button" class="wf-btn ghost" id="wf-jump-latest" aria-label="Jump to the latest message" hidden>Jump to latest</button>
+
+      <form class="wf-composer" id="wf-composer" novalidate>
+        <label class="wf-sr" for="wf-input">Message this conversation</label>
+        <div class="wf-composer-card">
+          <textarea id="wf-input" rows="2" spellcheck="true" placeholder="Message this conversation…"></textarea>
+          <button type="submit" class="wf-send" id="wf-send" disabled aria-label="Send message">
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-send"></use></svg>
+          </button>
+        </div>
+        <label class="wf-edits" id="wf-edits-row" for="wf-allow-edits" hidden>
+          <input type="checkbox" id="wf-allow-edits" disabled>
+          <span id="wf-edits-note">Allow edits in the worktree · off by default · Build with Auto or DSH only</span>
+        </label>
+        <label class="wf-worktree-row" id="wf-worktree-row" for="wf-worktree" hidden>
+          <span id="wf-worktree-note">Worktree</span>
+          <input type="text" class="wf-input wf-worktree-input" id="wf-worktree" autocomplete="off" spellcheck="false"
+                 placeholder="Default worktree · paste an absolute path to run this turn elsewhere">
+        </label>
+        <div class="wf-composer-bar" data-wf-route="auto">
+          <!-- One compact control for the whole route, in the shape the two
+               provider CLIs use: the fields sit on one quiet line next to the
+               composer, each one named for a screen reader rather than by a
+               printed caption. Every id stays the one bridge-ui/wayfarer.js
+               already reads, and the collapsed state is markup + CSS +
+               wayfarer-controls.js only: with no script the fields stay open,
+               and with no stylesheet they stay plain but working. -->
+          <div class="wf-composer-controls wf-controls" id="wf-controls" data-wf-controls="expanded" role="group" aria-label="Route and turn mode">
+            <span class="wf-field-label wf-controls-tag" id="wf-controls-tag">Route</span>
+            <div class="wf-controls-fields" id="wf-controls-fields">
+              <label class="wf-sr" for="wf-provider">Provider</label>
+              <select class="wf-select wf-select-compact" id="wf-provider" aria-describedby="wf-hint">
+                <option value="auto">Automatic</option>
+              </select>
+              <label class="wf-sr" for="wf-model">Model</label>
+              <input class="wf-input wf-input-compact" id="wf-model" list="wf-model-options" autocomplete="off" spellcheck="false" placeholder="backend default" aria-describedby="wf-hint">
+              <datalist id="wf-model-options"></datalist>
+              <label class="wf-sr" for="wf-effort">Reasoning effort</label>
+              <select class="wf-select wf-select-compact" id="wf-effort" aria-label="Reasoning effort" aria-describedby="wf-hint">
+                <option value="">Auto</option>
+                <option value="low">low</option>
+                <option value="medium">medium</option>
+                <option value="high">high</option>
+                <option value="xhigh">xhigh</option>
+                <option value="max">max</option>
+              </select>
+            </div>
+            <span class="wf-controls-rule" aria-hidden="true"></span>
+            <div class="wf-seg" role="group" aria-label="Turn mode">
+              <button type="button" id="wf-mode-plan" aria-pressed="true">Plan</button>
+              <button type="button" id="wf-mode-build" aria-pressed="false">Build</button>
+            </div>
+            <button type="button" class="wf-controls-toggle" id="wf-controls-toggle" aria-expanded="true" aria-controls="wf-controls-fields" aria-label="Route controls" hidden>
+              <span class="wf-controls-chip" id="wf-controls-chip" aria-hidden="true">Compact</span>
+              <span class="wf-controls-caret" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="wf-composer-info">
+            <span class="wf-route" id="wf-route">Route: Automatic · plan</span>
+            <span id="wf-draft-note">Draft kept in this browser only.</span>
+          </div>
+        </div>
+        <p class="wf-hint" id="wf-hint">Plan · read-only</p>
+      </form>
+    </main>
+
+    <section class="wf-native" id="wf-native" aria-label="Native session transcript" hidden>
+      <div class="wf-thread-head">
+        <button type="button" class="wf-btn ghost" id="wf-native-back">
+          <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-panel-left"></use></svg><span class="wf-btn-label">Back to chat</span>
+        </button>
+        <button type="button" class="wf-btn primary wf-native-new-chat" id="wf-native-new-chat-reader">
+          <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-edit"></use></svg><span class="wf-btn-label">New Wayfarer chat</span>
+        </button>
+        <span class="wf-spacer"></span>
+        <span class="wf-badge" id="wf-native-badge">Read-only preview</span>
+      </div>
+      <div class="wf-native-head">
+        <h1 id="wf-native-title">Native session</h1>
+        <p class="wf-native-sub" id="wf-native-sub"></p>
+        <p class="wf-note wf-native-truncated" id="wf-native-truncated" hidden></p>
+      </div>
+      <div class="wf-thread" id="wf-native-thread" aria-live="polite" aria-relevant="additions text"></div>
+    </section>
+
+    <section class="wf-context" id="wf-context" aria-label="Conversation context" hidden>
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">Conversation</span></div>
+        <dl id="wf-session-facts"></dl>
+        <div class="wf-history-preview" id="wf-history-preview" hidden></div>
+      </div>
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">Effective route</span></div>
+        <dl id="wf-route-facts"></dl>
+      </div>
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">Reported capabilities</span></div>
+        <ul class="wf-context-list" id="wf-caps"></ul>
+      </div>
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">This surface</span></div>
+        <ul class="wf-context-list" id="wf-notes">
+          <li>The page holds no message history and no token in browser storage.</li>
+          <li>Only the selected conversation id is remembered locally.</li>
+          <li>A running turn continues server-side; closing this page does not stop it.</li>
+          <li>Question cards answer only the choices the backend declared, and nothing is sent until you press the button.</li>
+          <li>A question marked secret is not supported here: it is shown as unsupported and never answered automatically.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The Memory inspector.
+         Its own optional drawer, reached from the Memory control next to
+         Context. It shares the right-hand slot with the Context drawer, so
+         exactly one right drawer is open at a time and the reading column is
+         never squeezed by two of them. Closed it is not in the layout at all;
+         on a narrow screen it slides over the conversation instead of
+         shortening it. Everything it displays is written with textContent by
+         bridge-ui/src/memory/, and every route it speaks is declared in
+         routes.js there; this markup contributes no id, class or
+         listener the console already owns. It reads only when opened or
+         refreshed and writes only when Remember, Propose, Accept, Reject or
+         Forget is pressed: nothing here is automatic. -->
+    <section class="wf-memory" id="wf-memory" aria-label="Memory inspector" tabindex="-1" data-wf-memory="idle" hidden>
+      <div class="wf-panel">
+        <div class="wf-panel-head">
+          <span class="wf-label">Memory</span>
+          <span class="wf-spacer"></span>
+          <button type="button" class="wf-btn ghost" id="wf-memory-refresh" title="Read the memory API again">
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-refresh"></use></svg><span class="wf-btn-label">Refresh</span>
+          </button>
+          <button type="button" class="wf-btn ghost" id="wf-memory-close" aria-label="Close the memory inspector">
+            <svg class="wf-icon" aria-hidden="true"><use href="#wf-i-close"></use></svg><span class="wf-btn-label">Close</span>
+          </button>
+        </div>
+        <p class="wf-note" id="wf-memory-status" role="status" aria-live="polite">Not read yet.</p>
+        <p class="wf-note" id="wf-memory-routes"></p>
+      </div>
+
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">Sent this turn</span></div>
+        <div class="wf-memory-body" id="wf-memory-sent"></div>
+      </div>
+
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">Remembered records</span><span class="wf-count" id="wf-memory-records-count"></span></div>
+        <div class="wf-memory-body" id="wf-memory-records"></div>
+      </div>
+
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">Proposed items</span><span class="wf-count" id="wf-memory-proposals-count"></span></div>
+        <div class="wf-memory-body" id="wf-memory-proposals"></div>
+      </div>
+
+      <div class="wf-panel">
+        <div class="wf-panel-head"><span class="wf-label">Forgotten audit</span><span class="wf-count" id="wf-memory-forgotten-count"></span></div>
+        <div class="wf-memory-body" id="wf-memory-forgotten"></div>
+      </div>
+
+      <div class="wf-panel">
+        <details class="wf-memory-write" id="wf-memory-write-box">
+          <summary class="wf-memory-summary">Write memory · nothing is stored until you press a button</summary>
+          <form class="wf-memory-form" id="wf-memory-form" novalidate>
+            <label class="wf-memory-field">
+              <span class="wf-field-label">Scope</span>
+              <select class="wf-select" id="wf-memory-scope" aria-label="Memory scope">
+                <option value="global_preference">global_preference · every project</option>
+                <option value="project_fact">project_fact · this project</option>
+                <option value="session_state">session_state · this conversation</option>
+                <option value="provider_resume">provider_resume · this provider</option>
+              </select>
+            </label>
+            <label class="wf-memory-field">
+              <span class="wf-field-label">Content</span>
+              <textarea class="wf-input wf-memory-content" id="wf-memory-content" rows="3" maxlength="4000" spellcheck="true" placeholder="The fact to remember, exactly as it should be stored"></textarea>
+            </label>
+            <label class="wf-memory-field">
+              <span class="wf-field-label">Provenance</span>
+              <input class="wf-input wf-memory-source" id="wf-memory-source" autocomplete="off" spellcheck="false" placeholder="operator">
+            </label>
+            <p class="wf-note" id="wf-memory-target"></p>
+            <p class="wf-note" id="wf-memory-form-note" role="status" aria-live="polite"></p>
+            <div class="wf-memory-actions">
+              <button type="submit" class="wf-btn" id="wf-memory-remember">Remember</button>
+              <button type="button" class="wf-btn ghost" id="wf-memory-propose">Propose for review</button>
+            </div>
+          </form>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section id="wf-workmap" hidden aria-label="Work map"></section>
+
+  <footer class="wf-foot">
+    <span>History stays on this computer.</span>
+  </footer>
+
+  <dialog class="wf-shortcuts" id="wf-shortcuts" aria-labelledby="wf-shortcuts-title">
+    <div class="wf-shortcuts-head">
+      <h2 id="wf-shortcuts-title">Keyboard shortcuts</h2>
+      <button type="button" class="wf-btn ghost wf-shortcuts-close" id="wf-shortcuts-close">Close</button>
+    </div>
+    <ul class="wf-shortcuts-list">
+      <li class="wf-shortcuts-row"><span>Search conversations</span><span class="wf-shortcuts-keys"><kbd>Ctrl</kbd><kbd>K</kbd></span></li>
+      <li class="wf-shortcuts-row"><span>New conversation · the draft you typed stays with the one you leave</span><span class="wf-shortcuts-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd></span></li>
+      <li class="wf-shortcuts-row"><span>This sheet, outside a text field</span><span class="wf-shortcuts-keys"><kbd>?</kbd></span></li>
+      <li class="wf-shortcuts-row"><span>Close this sheet, the rail, the context panel or the memory inspector</span><span class="wf-shortcuts-keys"><kbd>Esc</kbd></span></li>
+      <li class="wf-shortcuts-row"><span>Send · Shift + Enter for a new line</span><span class="wf-shortcuts-keys"><kbd>Enter</kbd></span></li>
+    </ul>
+  </dialog>
+</div>
+
+<noscript>
+  <p class="wf-banner">Wayfarer needs JavaScript for the local conversation surface. Telemetry and Operations remain available on the Operations page.</p>
+</noscript>
+</body>
+</html>

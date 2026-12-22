@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.verification/
+.local/
+dist/
+admin-token.txt
+*.log
+.env
+.env.*
+!.env.example

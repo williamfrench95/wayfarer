@@ -1,0 +1,53 @@
+# cockpit-dsh --patch overlay: the write-capable layer, still a policy layer.
+#
+# A dsh profile tree is composed as ordered patch layers (bundles, the
+# profile's cordis.patch.yml, then --patch overlays). A patch entry that names
+# an existing row id and sets `disabled: true` removes that row from the
+# composed tree.
+#
+# This overlay is what an `allowEdits: true` cockpit run boots. It keeps the
+# filesystem, shell and web tools an implementation turn needs and removes the
+# rows through which a run could multiply itself:
+#
+#   * every subagent row and the `subagents` service behind them, so a worker
+#     cannot delegate -- the same no-recursion rule the core applies to itself;
+#   * the workflow worker thread. The core's verified tool-free overlay records
+#     why a row that CONSUMES a disabled row's service must be disabled with
+#     it: dsh boots fail-loud, and a live smoke died at boot with
+#     "@deepseek-ai/dsh-workflow-worker-thread: pending (waiting for service:
+#     subagents)" -- no provider request was made. The workflow engine row is
+#     disabled alongside it for the same reason.
+#
+# Web access (tool-web) is deliberately enabled: an implementation turn can fetch and search like any other
+# coding agent. This is real outbound network reach for a third-party model's
+# own tool calls -- weigh that before re-disabling it, not after.
+#
+# What this is NOT: an OS sandbox. Every remaining tool runs with the invoking
+# user's full token and can path its way anywhere on the volume. Removing rows
+# narrows what the model is offered; it confines nothing. The core docstring
+# and docs/DSH_WORKER_TELEMETRY.md say the same about the read-only overlay.
+#
+# Validate with `python cockpit-dsh-runner.py` and a `{"mode":"check"}` request,
+# which runs dsh's own `--dump-config` composition for this overlay and for the
+# core's tool-free overlay, and contacts no provider. A live composition of
+# THIS overlay has not been run yet; the parent's GO owns that smoke.
+- id: tool-ralph
+  disabled: true
+- id: workflow-worker-thread
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-list-agents
+  disabled: true
+- id: subagent
+  disabled: true
+- id: subagent-spawn-in-process
+  disabled: true
+- id: subagent-fork-in-process
+  disabled: true

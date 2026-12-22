@@ -1,0 +1,26 @@
+{
+  "name": "wayfarer",
+  "version": "1.9.1-standalone.2",
+  "description": "Independent Wayfarer development-agent backend and console.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node wayfarer.cjs",
+    "build": "node tools/build-ui.cjs && python .dashboard-build/build.py",
+    "lint": "eslint .",
+    "test": "node tools/verify.cjs",
+    "package": "node tools/package.cjs",
+    "test:claude-interactive": "node --test tests/cockpit-claude-interactive.test.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.268",
+    "@deepseek-ai/dsh": "0.1.5-rc.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "playwright": "1.62.1"
+  }
+}

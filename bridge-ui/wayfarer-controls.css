@@ -1,0 +1,118 @@
+/* Wayfarer controls - the compact route pill above the composer.
+
+   One job: let the provider / model / effort fields fold away behind a single
+   pill while Plan / Build stays one tap away. The enhancement boundary is the
+   markup itself:
+
+     - wayfarer.html ships #wf-controls[data-wf-controls="expanded"] and
+       #wf-controls-toggle[hidden]: the open, fully usable form.
+     - Only wayfarer-controls.js flips data-wf-controls to "collapsed", unhides
+       the toggle and sets [hidden] on #wf-controls-fields. With no script the
+       fields stay open and the toggle never appears; with no stylesheet the
+       toggle stays a plain but working button.
+     - Every selector is scoped to #wf-controls, so this file restyles only its
+       own component and touches no other id.
+
+   Color comes from the tokens wayfarer.css and wayfarer-shell.css already
+   define (light studio and charcoal dark), so the pill follows the active
+   html[data-wf-theme] without a second palette here. No font, image or CDN. */
+
+/* ---------- the pill: the toggle itself carries the route summary ---------- */
+#wf-controls .wf-controls-toggle{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:28px;max-width:min(58vw,17rem);min-width:0;
+  margin:0;padding:4px 9px 4px 11px;
+  border:1px solid var(--line);border-radius:999px;
+  background:var(--surface-2);color:var(--text-2);
+  font:500 11.5px/1.2 var(--mono);
+  cursor:pointer;-webkit-user-select:none;user-select:none;
+  transition:border-color .12s ease,background .12s ease,color .12s ease;
+}
+#wf-controls .wf-controls-toggle:hover{
+  border-color:var(--line-strong);background:var(--surface-3);color:var(--text);
+}
+#wf-controls .wf-controls-toggle[aria-expanded="true"]{
+  border-color:var(--line-strong);color:var(--text);
+}
+#wf-controls .wf-controls-chip{
+  display:block;min-width:0;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#wf-controls .wf-controls-caret{
+  flex:none;width:6px;height:6px;margin-left:1px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translate(-1px,-1px);
+  transition:transform .14s ease;
+}
+#wf-controls .wf-controls-toggle[aria-expanded="true"] .wf-controls-caret{
+  transform:rotate(-135deg) translate(-1px,-1px);
+}
+/* Build on a write-capable route is the one loud state on the line: the script
+   sets data-wf-route-family on this component and nothing else reads it. */
+#wf-controls[data-wf-route-family="write"] .wf-controls-toggle{
+  border-color:var(--accent);color:var(--text);
+}
+
+/* ---------- the expanded field group: one quiet inset row ---------- */
+#wf-controls .wf-controls-fields{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;
+  padding:2px;border:1px solid var(--line);border-radius:999px;
+  background:var(--sunk);
+}
+#wf-controls .wf-select-compact,
+#wf-controls .wf-input-compact{
+  min-height:26px;padding:3px 8px;
+  border-color:transparent;background:transparent;
+  font-size:12px;color:var(--text-2);
+}
+#wf-controls .wf-input-compact{width:9.5rem;max-width:min(40vw,9.5rem)}
+#wf-controls .wf-select-compact{max-width:min(46vw,11rem)}
+/* Each field keeps the shell's 10px radius on hover/focus so the inset row
+   reads as a group of fields rather than one long control. */
+#wf-controls .wf-select-compact:hover,
+#wf-controls .wf-input-compact:hover{
+  border-color:var(--line);background:var(--surface-2);
+}
+#wf-controls .wf-select-compact:focus-visible,
+#wf-controls .wf-input-compact:focus-visible{
+  border-color:var(--accent);background:var(--surface-2);color:var(--text);
+}
+#wf-controls .wf-controls-rule{
+  flex:none;width:1px;height:16px;margin:0 1px;
+  background:var(--line-strong);
+}
+
+/* ---------- collapsed: Plan / Build plus the pill, one line, no wrapping --- */
+#wf-controls[data-wf-controls="collapsed"]{flex-wrap:nowrap;gap:6px}
+#wf-controls[data-wf-controls="collapsed"] .wf-controls-tag,
+#wf-controls[data-wf-controls="collapsed"] .wf-controls-rule{
+  display:none;
+}
+/* The script also sets [hidden] on the field group, which the global
+   [hidden]{display:none!important} rule enforces; this keeps the geometry
+   correct even if a host page strips the attribute. */
+#wf-controls[data-wf-controls="collapsed"] .wf-controls-fields{display:none}
+#wf-controls[data-wf-controls="collapsed"] .wf-seg{flex:none}
+
+/* ---------- narrow: the open form stacks, the collapsed form does not ----- */
+@media(max-width:620px){
+  #wf-controls{width:100%}
+  #wf-controls[data-wf-controls="collapsed"]{justify-content:flex-start}
+  #wf-controls .wf-controls-toggle{max-width:min(62vw,15rem)}
+  /* Expanded on a phone: the group becomes a wrapped rounded panel so the
+     full-width selects from wayfarer.css have somewhere sane to sit. */
+  #wf-controls[data-wf-controls="expanded"] .wf-controls-fields{
+    flex:1 1 100%;border-radius:12px;
+  }
+  #wf-controls .wf-input-compact,
+  #wf-controls .wf-select-compact{max-width:none;width:100%;flex:1 1 8rem}
+}
+@media(pointer:coarse){
+  #wf-controls .wf-controls-toggle,
+  #wf-controls .wf-select-compact,
+  #wf-controls .wf-input-compact{min-height:var(--tap)}
+}
+@media(prefers-reduced-motion:reduce){
+  #wf-controls .wf-controls-toggle,
+  #wf-controls .wf-controls-caret{transition:none}
+}

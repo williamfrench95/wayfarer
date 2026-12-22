@@ -1,0 +1,17 @@
+{
+  "source": "Factory frozen cockpit-1.9.1 package compared with cockpit-1.9.0-final",
+  "patchSha256": "822d3c4fe25fc7af194f350a1026cd83fb6e9740d5dd47f9e8987a8777727ab7",
+  "hashReceiptSha256": "6d0040ffe78c787f6d1127de77d35daa402dfe775a17271dbb78aed2829d5537",
+  "upstreamTargetHashes": {
+    "cockpit-chat.cjs": "810f236858776fc8577a07f2a83559677f7355c6b77224a595038c5aead896aa",
+    "bridge-ui/wayfarer.js": "89c04f9992e092e16adc20b3479d9bd22a351ef8b335ddc096f61f4a78b02eaf",
+    "bridge-ui/wayfarer.css": "c83ab317aa7ca4cc934d86a7dadc663ab9ba0fe97cb5fc72d2c39012caca3b80"
+  },
+  "integration": "Selective hunks; standalone context, environment, service scopes, DSH and working-folder UI retained. These upstream hashes identify the source, not the combined standalone output. Final standalone hashes are in the build manifest.",
+  "testsImported": [
+    "cockpit-chat-steering.test.cjs (five appended regressions)",
+    "wayfarer-steering-timeline.test.cjs",
+    ".dashboard-build/chat-polish-layout.test.cjs"
+  ],
+  "deployment": "None; fixture preparation only."
+}
